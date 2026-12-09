@@ -1,0 +1,71 @@
+  requested 50 of 440 areas
+  requested 100 of 440 areas
+  requested 150 of 440 areas
+  requested 200 of 440 areas
+  requested 250 of 440 areas
+  requested 300 of 440 areas
+  requested 350 of 440 areas
+  requested 400 of 440 areas
+API requests failed: 0 of 440 
+Unreadable JSON files: 0 
+
+Test pages:
+# A tibble: 19 × 8
+   runap_id clase        name            ha is_sea    share in_cell why_left_out
+   <chr>    <chr>        <chr>        <dbl> <lgl>     <dbl> <lgl>   <chr>       
+ 1 3478     DEPARTAMENTO TOLIMA     1.96e+3 FALSE  9.98 e-1 TRUE    <NA>        
+ 2 3478     DEPARTAMENTO QUINDÍO    3.94e+0 FALSE  2.00 e-3 FALSE   sliver, und…
+ 3 3478     MUNICIPIO    IBAGUÉ     1.22e+3 FALSE  6.23 e-1 TRUE    <NA>        
+ 4 3478     MUNICIPIO    CAJAMARCA  7.37e+2 FALSE  3.75 e-1 TRUE    <NA>        
+ 5 3478     MUNICIPIO    SALENTO    3.94e+0 FALSE  2.00 e-3 FALSE   sliver, und…
+ 6 484      DEPARTAMENTO BOYACÁ     4.52e+3 FALSE  1.000e+0 TRUE    <NA>        
+ 7 484      DEPARTAMENTO CUNDINAMA… 1.14e-1 FALSE  2.52 e-5 FALSE   sliver, und…
+ 8 484      MUNICIPIO    SAMACÁ     4.24e+3 FALSE  9.38 e-1 TRUE    <NA>        
+ 9 484      MUNICIPIO    VENTAQUEM… 2.53e+2 FALSE  5.60 e-2 TRUE    <NA>        
+10 484      MUNICIPIO    RÁQUIRA    2.81e+1 FALSE  6.21 e-3 FALSE   sliver, und…
+11 484      MUNICIPIO    GUACHETÁ   1.14e-1 FALSE  2.52 e-5 FALSE   sliver, und…
+12 6        DEPARTAMENTO HUILA      4.89e+3 FALSE  6.85 e-1 TRUE    <NA>        
+13 6        DEPARTAMENTO CAQUETÁ    1.15e+3 FALSE  1.61 e-1 TRUE    <NA>        
+14 6        DEPARTAMENTO CAUCA      1.10e+3 FALSE  1.54 e-1 TRUE    <NA>        
+15 6        MUNICIPIO    ACEVEDO    4.88e+3 FALSE  6.83 e-1 TRUE    <NA>        
+16 6        MUNICIPIO    SAN JOSÉ … 1.14e+3 FALSE  1.60 e-1 TRUE    <NA>        
+17 6        MUNICIPIO    PIAMONTE   1.10e+3 FALSE  1.54 e-1 TRUE    <NA>        
+18 6        MUNICIPIO    PALESTINA  1.58e+1 FALSE  2.21 e-3 FALSE   sliver, und…
+19 6        MUNICIPIO    BELÉN DE … 5.63e+0 FALSE  7.88 e-4 FALSE   sliver, und…
+
+Cells prepared:
+# A tibble: 2 × 2
+    col     n
+  <int> <int>
+1     4   440
+2     5   440
+
+Departments per area:
+# A tibble: 4 × 2
+      n    nn
+  <int> <int>
+1     1   404
+2     2    29
+3     3     5
+4     4     2
+
+Municipalities per area (top):
+# A tibble: 11 × 2
+       n    nn
+   <int> <int>
+ 1     1   207
+ 2     2   103
+ 3     3    48
+ 4     4    37
+ 5     5    19
+ 6     6    12
+ 7     7     4
+ 8     9     5
+ 9    10     3
+10    13     1
+11    15     1
+
+Entries left out of the cells (slivers under 1% and MARINO labels): 493 entries in 201 areas; of which MARINO labels: 29 (see runap_geography_slivers.csv)
+Issues logged: 0 
+
+Next: re-run scripts/02_write_stage1_workbook.R and scripts/02b_check_stage1.R

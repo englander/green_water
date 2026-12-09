@@ -1,0 +1,48 @@
+Warning messages:
+1: package 'tidyverse' was built under R version 4.5.3 
+2: package 'ggplot2' was built under R version 4.5.3 
+3: package 'tibble' was built under R version 4.5.3 
+4: package 'tidyr' was built under R version 4.5.3 
+5: package 'readr' was built under R version 4.5.3 
+6: package 'purrr' was built under R version 4.5.3 
+7: package 'dplyr' was built under R version 4.5.3 
+8: package 'stringr' was built under R version 4.5.3 
+9: package 'forcats' was built under R version 4.5.3 
+10: package 'lubridate' was built under R version 4.5.3 
+Warning message:
+package 'openxlsx2' was built under R version 4.5.3 
+
+Attaching package: 'xml2'
+
+The following objects are masked from 'package:openxlsx2':
+
+    read_xml, xml_add_child, xml_attr
+
+Warning message:
+package 'xml2' was built under R version 4.5.3 
+OK: rebuilt template matches the original in sheets, values, widths, heights, merges,
+     frozen panes, dropdown validations and cell formatting.
+
+Dropdowns in Datos (column -> Listas range -> items):
+# A tibble: 8 × 5
+  column         type  range  n_items
+  <chr>          <chr> <chr>    <int>
+1 AA (AA4:AA203) list  G2:G11      10
+2 AB (AB4:AB203) list  H2:H8        7
+3 F (F4:F203)    list  A2:A7        6
+4 G (G4:G203)    list  B2:B4        3
+5 K (K4:K203)    list  C2:C5        4
+6 Q (Q4:Q203)    list  D2:D7        6
+7 X (X4:X203)    list  E2:E6        5
+8 Y (Y4:Y203)    list  F2:F6        5
+  first_items                                                                   
+  <chr>                                                                         
+1 Presupuesto, Cambio de personal o administración, Trámites legales o administ…
+2 Recursos propios, ONG, Cooperación internacional                              
+3 Parque Natural Regional (PNR), Reserva Forestal Protectora Regional (RFPR), D…
+4 Nueva declaratoria, Ampliación, Recategorización                              
+5 Sí, No, En determinación                                                      
+6 Favorable, Favorable con recomendaciones, No favorable                        
+7 En proceso, Declarada, Suspendida                                             
+8 Fase I - Preparación, Fase II - Aprestamiento, Fase III - Declaratoria        
+OK: all 8 dropdowns are list validations that resolve to complete lists.

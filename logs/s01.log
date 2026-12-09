@@ -1,0 +1,281 @@
+Rows: 1934 | CRS: MAGNA-SIRGAS 
+
+Field names:
+ [1] "objectid"   "ap_id"      "condicion"  "ap_nombre"  "ap_categor"
+ [6] "ap_shape_i" "fecha_insc" "fecha_regi" "organizaci" "nit"       
+[11] "area_ha_to" "area_ha_ma" "area_ha_te" "centroide_" "centroid_1"
+[16] "area_ha__1" "area_ha__2" "area_ha__3" "territoria" "sirap"     
+[21] "url"        "wkid"       "territor_1" "geometry"  
+
+Counts by condition (condicion):
+# A tibble: 5 × 2
+  condicion        n
+  <chr>        <int>
+1 REGISTRADA    1621
+2 INSCRITA       230
+3 CONSTRUCCION    81
+4 REGISTRADO       1
+5 <NA>             1
+
+Counts by management category (ap_categor):
+# A tibble: 14 × 2
+   ap_categor                                     n
+   <chr>                                      <int>
+ 1 Reserva Natural de la Sociedad Civil        1475
+ 2 Distritos Regionales de Manejo Integrado     136
+ 3 Reservas Forestales Protectoras Regionales   101
+ 4 Parques Naturales Regionales                  62
+ 5 Reservas Forestales Protectoras Nacionales    57
+ 6 Parque Nacional Natural                       44
+ 7 Distritos de Conservación de Suelos           24
+ 8 Áreas de Recreación                           12
+ 9 Santuario de Fauna y Flora                    10
+10 Distritos Nacionales de Manejo Integrado       5
+11 Reserva Natural                                3
+12 Santuario de Flora                             3
+13 Vía Parque                                     1
+14 Área Natural Única                             1
+
+Condition by category:
+# A tibble: 14 × 6
+   ap_categor                                 INSCRITA REGISTRADA CONSTRUCCION
+   <chr>                                         <int>      <int>        <int>
+ 1 Distritos Nacionales de Manejo Integrado          1          4            0
+ 2 Distritos Regionales de Manejo Integrado         71         46           18
+ 3 Distritos de Conservación de Suelos              17          6            1
+ 4 Parque Nacional Natural                           0         43            1
+ 5 Parques Naturales Regionales                     34         22            5
+ 6 Reserva Natural                                   0          3            0
+ 7 Reserva Natural de la Sociedad Civil              0       1440           35
+ 8 Reservas Forestales Protectoras Nacionales       43          0           14
+ 9 Reservas Forestales Protectoras Regionales       60         34            7
+10 Santuario de Fauna y Flora                        0         10            0
+11 Santuario de Flora                                0          3            0
+12 Vía Parque                                        0          1            0
+13 Área Natural Única                                0          1            0
+14 Áreas de Recreación                               4          8            0
+   REGISTRADO  `NA`
+        <int> <int>
+ 1          0     0
+ 2          1     0
+ 3          0     0
+ 4          0     0
+ 5          0     1
+ 6          0     0
+ 7          0     0
+ 8          0     0
+ 9          0     0
+10          0     0
+11          0     0
+12          0     0
+13          0     0
+14          0     0
+
+Dropped RNSC: 1475 | public areas: 459 
+
+Dropped marine areas (more than 50% marine): 19
+# A tibble: 19 × 7
+   ap_id ap_nombre                                                
+   <dbl> <chr>                                                    
+ 1    31 Uramba Bahía Málaga                                      
+ 2    67 Los Corales del Rosario y de San Bernardo                
+ 3    97 Malpelo                                                  
+ 4   731 Corales de Profundidad                                   
+ 5   773 Acandí, Playón, Playona, San Francisco y Cabo Tiburón    
+ 6   838 Área Marina Protegida de la Reserva de Bíosfera Seaflower
+ 7  1064 Golfo de Tribugá Cabo Corrientes                         
+ 8  1265 Yuruparí - Malpelo                                       
+ 9  1406 Pastos Marinos Sawairu                                   
+10  1836 Colinas y Lomas Submarinas de la Cuenca Pacífico Norte   
+11  1837 Cordillera Beata                                         
+12    93 Gorgona                                                  
+13  1268 Cabo Manglares Bajo Mira y Frontera                      
+14   148 Old Providence Mc Bean Lagoon                            
+15   651 Jhonny Cay Regional Park                                 
+16   854 Bahía Portete - Kaurrele                                 
+17  1247 Encanto de los Manglares del Bajo Baudó                  
+18  1780 Isla Ají                                                 
+19    37 Isla de Salamanca                                        
+   ap_categor                              
+   <chr>                                   
+ 1 Parque Nacional Natural                 
+ 2 Parque Nacional Natural                 
+ 3 Santuario de Fauna y Flora              
+ 4 Parque Nacional Natural                 
+ 5 Santuario de Fauna y Flora              
+ 6 Distritos Nacionales de Manejo Integrado
+ 7 Distritos Regionales de Manejo Integrado
+ 8 Distritos Nacionales de Manejo Integrado
+ 9 Distritos Regionales de Manejo Integrado
+10 Distritos Nacionales de Manejo Integrado
+11 Reserva Natural                         
+12 Parque Nacional Natural                 
+13 Distritos Nacionales de Manejo Integrado
+14 Parque Nacional Natural                 
+15 Parques Naturales Regionales            
+16 Parque Nacional Natural                 
+17 Distritos Regionales de Manejo Integrado
+18 Distritos Regionales de Manejo Integrado
+19 Vía Parque                              
+   organizaci                                                                   
+   <chr>                                                                        
+ 1 Parques Nacionales Naturales de Colombia                                     
+ 2 Parques Nacionales Naturales de Colombia                                     
+ 3 Parques Nacionales Naturales de Colombia                                     
+ 4 Parques Nacionales Naturales de Colombia                                     
+ 5 Parques Nacionales Naturales de Colombia                                     
+ 6 Ministerio de Ambiente y Desarrollo Sostenible                               
+ 7 Corporación Autónoma Regional para el Desarrollo Sostenible del Chocó        
+ 8 Ministerio de Ambiente y Desarrollo Sostenible                               
+ 9 Corporación Autónoma Regional de la Guajira                                  
+10 Ministerio de Ambiente y Desarrollo Sostenible                               
+11 Parques Nacionales Naturales de Colombia                                     
+12 Parques Nacionales Naturales de Colombia                                     
+13 Ministerio de Ambiente y Desarrollo Sostenible                               
+14 Parques Nacionales Naturales de Colombia                                     
+15 Corporación para el Desarrollo Sostenible del Archipiélago de San Andrés, Pr…
+16 Parques Nacionales Naturales de Colombia                                     
+17 Corporación Autónoma Regional para el Desarrollo Sostenible del Chocó        
+18 Corporación Autónoma Regional del Valle del Cauca                            
+19 Parques Nacionales Naturales de Colombia                                     
+   declared_ha  marine_ha marine_share
+         <dbl>      <dbl>        <dbl>
+ 1     46888.     46888.         1    
+ 2    123483.    123483.         1    
+ 3   4815114.   4815114.         1    
+ 4    142348.    142348.         1    
+ 5     89261.     89261.         1    
+ 6   6501700    6501700          1    
+ 7     60139.     60139.         1    
+ 8  12370958.  12370958.         1    
+ 9     67177.     67177.         1    
+10   2761116.   2761116.         1    
+11   3312525.   3312525.         1    
+12     60504.     58653.         0.969
+13    192129.    181117.         0.943
+14      1645.      1542.         0.937
+15        44.2       38.9        0.88 
+16     14055.     11377.         0.809
+17    314562     207726          0.66 
+18     24714.     15125.         0.612
+19     56540.     29116.         0.515
+Areas just below the cutoff (marine share 30-50 %, kept):
+# A tibble: 1 × 3
+  ap_id ap_nombre marine_share
+  <dbl> <chr>            <dbl>
+1    25 Tayrona          0.359
+Kept public land / mixed areas: 440 
+
+Issues logged: 2 
+  shapefiles written: 100 of 440 
+  shapefiles written: 200 of 440 
+  shapefiles written: 300 of 440 
+  shapefiles written: 400 of 440 
+Removed 19 leftover shapefiles of excluded areas
+Shapefiles in output/shapefiles/declared : 440 
+
+Public areas by level and category:
+# A tibble: 12 × 3
+   nivel    categoria                                        n
+   <chr>    <chr>                                        <int>
+ 1 Nacional Distrito Nacional de Manejo Integrado            1
+ 2 Nacional Parque Nacional Natural                         38
+ 3 Nacional Reserva Forestal Protectora Nacional            57
+ 4 Nacional Reserva Natural                                  2
+ 5 Nacional Santuario de Fauna y Flora                       8
+ 6 Nacional Santuario de Flora                               3
+ 7 Nacional Área Natural Única                               1
+ 8 Regional Distrito Regional de Manejo Integrado (DRMI)   132
+ 9 Regional Distrito de Conservación de Suelos (DCS)        24
+10 Regional Parque Natural Regional (PNR)                   61
+11 Regional Reserva Forestal Protectora Regional (RFPR)    101
+12 Regional Área de Recreación                              12
+
+Public areas by condition:
+# A tibble: 5 × 2
+  condition        n
+  <chr>        <int>
+1 INSCRITA       224
+2 REGISTRADA     168
+3 CONSTRUCCION    46
+4 REGISTRADO       1
+5 <NA>             1
+
+Authority by level (national areas not run by PNN are worth a look):
+# A tibble: 15 × 3
+   nivel   
+   <chr>   
+ 1 Nacional
+ 2 Nacional
+ 3 Regional
+ 4 Regional
+ 5 Regional
+ 6 Regional
+ 7 Regional
+ 8 Regional
+ 9 Regional
+10 Regional
+11 Regional
+12 Regional
+13 Regional
+14 Regional
+15 Regional
+   authority                                                                    
+   <chr>                                                                        
+ 1 Ministerio de Ambiente y Desarrollo Sostenible                               
+ 2 Parques Nacionales Naturales de Colombia                                     
+ 3 Corporación Autónoma Regional de Caldas                                      
+ 4 Corporación Autónoma Regional de Cundinamarca                                
+ 5 Corporación Autónoma Regional de Risaralda                                   
+ 6 Corporación Autónoma Regional de la Guajira                                  
+ 7 Corporación Autónoma Regional de las cuencas de los ríos Rionegro y Nare     
+ 8 Corporación Autónoma Regional de los Valles del Sinú y San Jorge             
+ 9 Corporación Autónoma Regional del Alto Magdalena                             
+10 Corporación Autónoma Regional del Centro de Antioquia                        
+11 Corporación Autónoma Regional del Guavio                                     
+12 Corporación Autónoma Regional del Tolima                                     
+13 Corporación Autónoma Regional del Valle del Cauca                            
+14 Corporación Autónoma Regional para la Defensa de la Meseta de Bucaramanga    
+15 Corporación para el Desarrollo Sostenible del Area de Manejo Especial La Mac…
+       n
+   <int>
+ 1    58
+ 2    52
+ 3    16
+ 4    34
+ 5    17
+ 6    10
+ 7    20
+ 8    11
+ 9    10
+10    21
+11    25
+12    34
+13    25
+14    10
+15    13
+
+Inscription date vs registro date (public areas):
+  different: 150 | registro missing: 238 
+  inscription year:
+# A tibble: 16 × 2
+   year      n
+   <chr> <int>
+ 1 2011    166
+ 2 2012     76
+ 3 2013     26
+ 4 2014     22
+ 5 2015     29
+ 6 2016     22
+ 7 2017     13
+ 8 2018     18
+ 9 2019     11
+10 2020     13
+11 2021      7
+12 2022      9
+13 2023      4
+14 2024      9
+15 2025      8
+16 2026      7
+
+Department / municipality fields in the shapefile: NONE (checked all 24 field names above). Cols 4-5 stay blank.

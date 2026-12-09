@@ -1,0 +1,40 @@
+PDF pages: 8 | characters of text: 20638 
+
+Checks against the PDF text:
+# A tibble: 8 × 8
+  id     name                                        name_found name_verbatim
+  <chr>  <chr>                                       <lgl>      <lgl>        
+1 PNN-01 Serranía de San Lucas                       TRUE       TRUE         
+2 PNN-02 Serranía de Manacacías                      TRUE       TRUE         
+3 PNN-03 Selvas Transicionales de Cumaribo           TRUE       TRUE         
+4 PNN-04 Sabanas y Humedales de Arauca               TRUE       TRUE         
+5 PNN-05 Ecosistemas Secos Patía                     TRUE       TRUE         
+6 PNN-06 Santuario de Fauna Acandí, Playón y Playona TRUE       TRUE         
+7 PNN-07 Parque Nacional Natural Chingaza            TRUE       TRUE         
+8 PNN-08 PNN Tatamá                                  TRUE       TRUE         
+  deps  munis phase_found marine_excluded
+  <chr> <chr> <lgl>       <lgl>          
+1 2/2   12/12 TRUE        FALSE          
+2 1/1   1/1   TRUE        FALSE          
+3 2/2   2/2   TRUE        FALSE          
+4 1/1   4/4   TRUE        FALSE          
+5 2/2   0/0   TRUE        FALSE          
+6 0/0   0/0   FALSE       TRUE           
+7 0/0   2/2   TRUE        FALSE          
+8 0/0   0/0   TRUE        FALSE          
+
+Rows to add: 7 | cells: 45 
+# A tibble: 7 × 2
+    col     n
+  <int> <int>
+1     2     7
+2     3     7
+3     4     5
+4     5     5
+5     7     7
+6    24     7
+7    25     7
+Excluded as marine: Santuario de Fauna Acandí, Playón y Playona 
+Issues logged: 5 
+
+Next: re-run scripts/02_write_stage1_workbook.R and scripts/02b_check_stage1.R

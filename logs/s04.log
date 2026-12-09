@@ -1,0 +1,113 @@
+  requested 50 of 440 areas
+  requested 100 of 440 areas
+  requested 150 of 440 areas
+  requested 200 of 440 areas
+  requested 250 of 440 areas
+  requested 300 of 440 areas
+  requested 350 of 440 areas
+  requested 400 of 440 areas
+API requests failed: 0 of 440 
+Unreadable JSON files: 0 
+
+Test pages (first checked):
+# A tibble: 8 × 7
+  runap_id act_date   act_type                      act_number
+  <chr>    <chr>      <chr>                         <chr>     
+1 6        09/11/1960 Decreto                       2631      
+2 6        17/12/1975 Resolución                    397       
+3 6        26/01/2007 Resolución                    058       
+4 6        07/04/2022 Resolución                    142       
+5 484      15/12/2009 Acuerdo del Consejo Directivo 026       
+6 484      13/12/2016 Acuerdo del Consejo Directivo 031       
+7 484      13/12/2016 Acuerdo del Consejo Directivo 030       
+8 3478     06/08/2026 Resolución                    0993      
+  act_category                                                date_in_text
+  <chr>                                                       <lgl>       
+1 Declaratoria                                                NA          
+2 Modificación: Realinderación                                TRUE        
+3 Adopción plan de manejo                                     TRUE        
+4 Adopción plan de manejo                                     TRUE        
+5 Declaratoria                                                NA          
+6 Adopción plan de manejo                                     NA          
+7 Modificación: Régimen de Usos y/o Objetivos de Conservación FALSE       
+8 Declaratoria                                                NA          
+  summary                                                                 
+  <chr>                                                                   
+1 "Decreto 2631 de 1960 por medio del cual se reserva el área para un Par"
+2 "Resolución ejecutiva 397 del 17 de diciembre de 1975 del Ministerio de"
+3 "Resolución 058 del 26 de enero de 2007, por medio de la cual se adopta"
+4 "Resolución No. 142 del 7 de abril de 2022, por la cual se adopta el Pl"
+5 "Por el cual se declara y alindera el Parque Natural Regional Rabanal, "
+6 "Por el cual se adopta el Plan de Manejo del Parque Natural Regional Pa"
+7 "Por el cual se modifica el Acuerdo No. 0026 de fecha 15 de diciembre d"
+8 "Por la cual se declara, reserva, delimita y alindera el Santuario de F"
+
+Acts saved: 1225 for 440 areas
+
+Acts by type:
+# A tibble: 8 × 2
+  act_type                          n
+  <chr>                         <int>
+1 Acuerdo del Consejo Directivo   656
+2 Resolución                      357
+3 Acuerdo de Junta Directiva       61
+4 Ley                              58
+5 Acuerdo                          46
+6 Acuerdos                         43
+7 Decreto                           3
+8 Acuerdo en Comisión Conjunta      1
+
+Acts by category (kind: declaration / harmless / other):
+# A tibble: 22 × 3
+   act_category                                                kind            n
+   <chr>                                                       <chr>       <int>
+ 1 Declaratoria                                                declaration   411
+ 2 Adopción plan de manejo                                     harmless      233
+ 3 Propuesta Declaratoria                                      harmless       77
+ 4 Homologación                                                other          71
+ 5 Modificación: Régimen de Usos y/o Objetivos de Conservación harmless       64
+ 6 Delegación de administración                                harmless       56
+ 7 Modificación: Precisión de límites                          other          54
+ 8 Modificación: Sustracción                                   other          51
+ 9 Declaratoria y adopcion de plan de manejo                   declaration    48
+10 Modificación: Realinderación                                other          37
+11 Ampliación vigencia ordenamiento plan de manejo             harmless       35
+12 Modificación: Realinderación y adopción de plan de manejo   other          26
+13 Ampliación                                                  other          20
+14 Suscripción de REM                                          other          11
+15 Precisión de límites y adopción de plan de manejo           other           8
+16 Modificación: Recategorización                              other           7
+17 Ampliación y adopción de plan de manejo                     other           6
+18 Propuesta Ampliación                                        harmless        6
+19 Derogatoria de Acto Administrativo                          other           1
+20 Homologación y adopción de plan de manejo                   other           1
+21 Modificación: Ajuste de nombre                              other           1
+22 Propuesta realinderación                                    harmless        1
+
+Areas with a clear declaration act (cols 18-19 filled): 216 of 440 
+Areas for the review list: 224 
+Reasons:
+# A tibble: 3 × 2
+  reason                                                                        
+  <chr>                                                                         
+1 One 'Declaratoria' plus other acts that may change the area (boundary, catego…
+2 Act date differs from the dates written in the act text                       
+3 Several acts with category 'Declaratoria'                                     
+      n
+  <int>
+1   185
+2    27
+3    12
+
+Stage 2 cells prepared: 599 
+# A tibble: 3 × 2
+    col     n
+  <int> <int>
+1     7   167
+2    18   216
+3    19   216
+Stage 2 issues logged: 49 
+
+Acts mentioning a concepto previo: 1 | with a date in the passage: 0 
+
+Next: re-run scripts/02_write_stage1_workbook.R and scripts/02b_check_stage1.R

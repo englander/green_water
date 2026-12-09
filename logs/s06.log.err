@@ -1,0 +1,32 @@
+Warning messages:
+1: package 'tidyverse' was built under R version 4.5.3 
+2: package 'ggplot2' was built under R version 4.5.3 
+3: package 'tibble' was built under R version 4.5.3 
+4: package 'tidyr' was built under R version 4.5.3 
+5: package 'readr' was built under R version 4.5.3 
+6: package 'purrr' was built under R version 4.5.3 
+7: package 'dplyr' was built under R version 4.5.3 
+8: package 'stringr' was built under R version 4.5.3 
+9: package 'forcats' was built under R version 4.5.3 
+10: package 'lubridate' was built under R version 4.5.3 
+
+Attaching package: 'rvest'
+
+The following object is masked from 'package:readr':
+
+    guess_encoding
+
+Warning message:
+package 'rvest' was built under R version 4.5.3 
+Error in `httr2::req_perform()`:
+! Failed to perform HTTP request.
+Caused by error in `curl::curl_fetch_disk()`:
+! Timeout was reached [biblioteca.humboldt.org.co]:
+Connection timed out after 10016 milliseconds
+Backtrace:
+    ▆
+ 1. └─global cached_download(LIST_URL, page_file)
+ 2.   └─httr2::req_perform(...)
+ 3.     └─httr2:::handle_resp(req, resp, error_call = error_call)
+ 4.       └─rlang::cnd_signal(resp)
+Execution halted

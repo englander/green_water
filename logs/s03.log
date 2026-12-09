@@ -1,0 +1,140 @@
+Warning messages:
+1: package 'tidyverse' was built under R version 4.5.3 
+2: package 'ggplot2' was built under R version 4.5.3 
+3: package 'tibble' was built under R version 4.5.3 
+4: package 'tidyr' was built under R version 4.5.3 
+5: package 'readr' was built under R version 4.5.3 
+6: package 'purrr' was built under R version 4.5.3 
+7: package 'dplyr' was built under R version 4.5.3 
+8: package 'stringr' was built under R version 4.5.3 
+9: package 'forcats' was built under R version 4.5.3 
+10: package 'lubridate' was built under R version 4.5.3 
+
+Attaching package: 'rvest'
+
+The following object is masked from 'package:readr':
+
+    guess_encoding
+
+Warning message:
+package 'rvest' was built under R version 4.5.3 
+=== A. Static HTML ===
+# A tibble: 3 × 6
+     id bytes body_chars n_script_tags act_words_in_html title
+  <dbl> <dbl>      <int>         <int>             <int> <chr>
+1     6  3146          0            12                 0 ""   
+2   484  3146          0            12                 0 ""   
+3  3478  3146          0            12                 0 ""   
+
+=== B. Script files referenced by the page, and URLs found inside them ===
+ [1] "js/@pnn/visor/PNNMap.umd.js"                                                    
+ [2] "//www.googletagmanager.com/gtag/js?id=GA_TRACKING_ID"                           
+ [3] "js/vendor.js"                                                                   
+ [4] "//cdnjs.cloudflare.com/ajax/libs/highstock/4.2.1/highstock.js"                  
+ [5] "//cdnjs.cloudflare.com/ajax/libs/highcharts/4.2.1/modules/heatmap.js"           
+ [6] "//cdnjs.cloudflare.com/ajax/libs/highcharts/4.2.1/modules/treemap.js"           
+ [7] "//cdnjs.cloudflare.com/ajax/libs/highcharts/4.2.1/modules/no-data-to-display.js"
+ [8] "//cdnjs.cloudflare.com/ajax/libs/highcharts/4.2.1/modules/exporting.js"         
+ [9] "js/templates.js"                                                                
+[10] "js/app.js"                                                                      
+[11] "https://components.parquesnacionales.gov.co/footer/scripts.js"                  
+Candidate data URLs found in the scripts (0):
+character(0)
+
+=== C. Browser (chromote) ===
+
+Rendered page text (after JavaScript):
+# A tibble: 3 × 3
+     id rendered_chars act_words
+  <dbl>          <int>     <int>
+1     6           2548        10
+2   484           2344         5
+3  3478           1691         2
+
+--- first text of page 6 ---
+ Iniciar sesión búsqueda por área protegida Inicio Autoridades ambientales Categorías Departamentos Reportes Encuesta Ayuda Cueva de los Guácharos Categoría SINAP / UICN Parque Nacional Natural / II Parque nacional Autoridad Ambiental Parques Nacionales Naturales de Colombia (PNNC) Área geográfica (terrestre / marítima) 1 0 50 100 7,132.94 Hectáreas 0.00 Hectáreas Área actos administrativos (terrestre / marítima) 1 0 50 100 7,142.93 Hectáreas 0.00 Hectáreas Área total (geográfica / actos administrativos) 1 0 50 100 7,132.94 Hectáreas 7,142.93 Hectáreas + − 3 km 2 mi Leaflet | HERE, DeLorme, Map 
+
+--- first text of page 484 ---
+ Iniciar sesión búsqueda por área protegida Inicio Autoridades ambientales Categorías Departamentos Reportes Encuesta Ayuda Páramo de Rabanal Categoría SINAP / UICN Parques Naturales Regionales / II Parque nacional Autoridad Ambiental Corporación Autónoma Regional de Boyacá (CORPOBOYACA) Área geográfica (terrestre / marítima) 1 0 50 100 4,529.97 Hectáreas 0.00 Hectáreas Área actos administrativos (terrestre / marítima) 1 0 50 100 4,530.00 Hectáreas 0.00 Hectáreas Área total (geográfica / actos administrativos) 1 0 50 100 4,529.97 Hectáreas 4,530.00 Hectáreas + − 3 km 2 mi Leaflet | HERE, DeLorm 
+
+--- first text of page 3478 ---
+ Iniciar sesión búsqueda por área protegida Inicio Autoridades ambientales Categorías Departamentos Reportes Encuesta Ayuda Palmares de Tochecito Categoría SINAP / UICN Santuario de Flora / Ib Área silvestre Autoridad Ambiental Parques Nacionales Naturales de Colombia (PNNC) Área geográfica (terrestre / marítima) 1 0 50 100 1,964.02 Hectáreas 0.00 Hectáreas Área actos administrativos (terrestre / marítima) 1 0 50 100 1,964.02 Hectáreas 0.00 Hectáreas Área total (geográfica / actos administrativos) 1 0 50 100 1,964.02 Hectáreas 1,964.02 Hectáreas + − 1 km 1 mi Leaflet | HERE, DeLorme, MapmyIndia 
+
+XHR / fetch requests made by the page (data calls):
+# A tibble: 35 × 4
+      id status mime            
+   <dbl>  <int> <chr>           
+ 1     6    200 application/json
+ 2     6    200 application/json
+ 3     6    200 application/json
+ 4     6    200 application/json
+ 5     6    200 application/json
+ 6     6    200 application/json
+ 7     6    200 application/json
+ 8     6    204 text/plain      
+ 9     6    200 application/json
+10     6    200 application/json
+11     6    200 application/json
+12     6    200 application/json
+13   484    200 application/json
+14   484    200 application/json
+15   484    200 application/json
+16   484    200 application/json
+17   484    200 application/json
+18   484    200 application/json
+19   484    200 application/json
+20   484    200 application/json
+21   484    200 application/json
+22   484    200 application/json
+23   484    204 text/plain      
+24  3478    200 application/json
+25  3478    200 application/json
+26  3478    200 application/json
+27  3478    200 application/json
+28  3478    200 application/json
+29  3478    200 application/json
+30  3478    200 application/json
+31  3478    200 application/json
+32  3478    200 application/json
+33  3478    200 application/json
+34  3478    200 application/json
+35  3478    204 text/plain      
+   url                                                                          
+   <chr>                                                                        
+ 1 https://runap.parquesnacionales.gov.co/json/departamentos/all.json           
+ 2 https://runapbackend.parquesnacionales.gov.co/v2/organizaciones?categoria=CA…
+ 3 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/6/planes   
+ 4 https://runapbackend.parquesnacionales.gov.co/v2/terminos?clase=CATEGORIA    
+ 5 https://runapbackend.parquesnacionales.gov.co/v2/contextos/area/6            
+ 6 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/6          
+ 7 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/6/document…
+ 8 https://www.google-analytics.com/g/collect?v=2&tid=G-7LS7DX309F&gtm=45je6ar1…
+ 9 https://sinap-api.parquesnacionales.gov.co/api/v1/dominios/2350              
+10 https://runapbackend.parquesnacionales.gov.co/v2/organizaciones/40           
+11 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/6/imagenes 
+12 https://mapas.parquesnacionales.gov.co/services/pnn/wfs?service=WFS&version=…
+13 https://runap.parquesnacionales.gov.co/json/departamentos/all.json           
+14 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/484/planes 
+15 https://runapbackend.parquesnacionales.gov.co/v2/organizaciones?categoria=CA…
+16 https://runapbackend.parquesnacionales.gov.co/v2/terminos?clase=CATEGORIA    
+17 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/484        
+18 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/484/docume…
+19 https://sinap-api.parquesnacionales.gov.co/api/v1/dominios/2350              
+20 https://runapbackend.parquesnacionales.gov.co/v2/contextos/area/484          
+21 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/484/imagen…
+22 https://mapas.parquesnacionales.gov.co/services/pnn/wfs?service=WFS&version=…
+23 https://www.google-analytics.com/g/collect?v=2&tid=G-7LS7DX309F&gtm=45je6ar1…
+24 https://runap.parquesnacionales.gov.co/json/departamentos/all.json           
+25 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/3478/planes
+26 https://runapbackend.parquesnacionales.gov.co/v2/terminos?clase=CATEGORIA    
+27 https://runapbackend.parquesnacionales.gov.co/v2/organizaciones?categoria=CA…
+28 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/3478/docum…
+29 https://runapbackend.parquesnacionales.gov.co/v2/contextos/area/3478         
+30 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/3478       
+31 https://sinap-api.parquesnacionales.gov.co/api/v1/dominios/2350              
+32 https://runapbackend.parquesnacionales.gov.co/v2/organizaciones/40           
+33 https://runapbackend.parquesnacionales.gov.co/v2/areas_protegidas/3478/image…
+34 https://mapas.parquesnacionales.gov.co/services/pnn/wfs?service=WFS&version=…
+35 https://www.google-analytics.com/g/collect?v=2&tid=G-7LS7DX309F&gtm=45je6ar1…
+
+Done. Raw material is in data/raw/runap_probe 

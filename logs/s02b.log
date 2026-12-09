@@ -1,0 +1,67 @@
+Sheets: Instrucciones, Datos, Diccionario, Listas, Fuentes 
+Datos grid: 447 rows x 34 cols
+Rows with a name (col 2): 447 
+
+Filled cells by column:
+# A tibble: 14 × 3
+     col header                                      filled
+   <int> <chr>                                        <dbl>
+ 1     2 Nombre del área                                447
+ 2     3 Autoridad ambiental                            447
+ 3     4 Departamento(s)                                445
+ 4     5 Municipio(s)                                   445
+ 5     6 Categoría propuesta                            440
+ 6     7 Tipo de proceso                                174
+ 7    18 Fecha del acto de declaratoria                 216
+ 8    19 Número del acto de declaratoria                216
+ 9    20 Código RUNAP                                   440
+10    21 Fecha de inscripción en RUNAP                  440
+11    24 Estado actual                                    7
+12    25 Fase actual                                      7
+13    30 Nombre del shapefile del polígono declarado    440
+14    32 Área declarada (ha)                            440
+
+Fuentes rows: 4604 | filled cells in Datos: 4604 
+Fuentes columns: ID de fila (Row ID), Columna (Column no.), Valor (Value), Fuente: URL o archivo (Source), Fecha de acceso (Date accessed), Notas (Notes) 
+Datos cells that match Fuentes (same row, col and value): 4604 of 4604 
+
+Sample rows (cols 2, 3, 6, 20, 21, 30, 32):
+# A tibble: 4 × 7
+  `2`                                          
+  <chr>                                        
+1 Cueva de los Guácharos                       
+2 Nukak                                        
+3 Cuenca Alta de Los Ríos Salinero y Moquentiva
+4 PNN Tatamá                                   
+  `3`                                     
+  <chr>                                   
+1 Parques Nacionales Naturales de Colombia
+2 Parques Nacionales Naturales de Colombia
+3 Corporación Autónoma Regional del Guavio
+4 Parques Nacionales Naturales de Colombia
+  `6`                                         `20`  `21`       `30`         `32`
+  <chr>                                       <chr> <chr>      <chr>       <dbl>
+1 Parque Nacional Natural                     6     13/07/2011 runap_6_…   7143.
+2 Reserva Natural                             8     26/03/2012 runap_8_… 874890.
+3 Reserva Forestal Protectora Regional (RFPR) 491   26/09/2011 runap_49…   2922 
+4 <NA>                                        <NA>  <NA>       <NA>          NA 
+
+Category dropdown now covers Listas A2 down to:
+ [1] "Categoría propuesta"                         
+ [2] "Parque Natural Regional (PNR)"               
+ [3] "Reserva Forestal Protectora Regional (RFPR)" 
+ [4] "Distrito Regional de Manejo Integrado (DRMI)"
+ [5] "Distrito de Conservación de Suelos (DCS)"    
+ [6] "Área de Recreación"                          
+ [7] "Parque Nacional Natural"                     
+ [8] "Santuario de Fauna y Flora"                  
+ [9] "Santuario de Flora"                          
+[10] "Reserva Forestal Protectora Nacional"        
+[11] "Distrito Nacional de Manejo Integrado"       
+[12] "Vía Parque"                                  
+[13] "Área Natural Única"                          
+[14] "Reserva Natural"                             
+[15] "Otra"                                        
+[1] "<dataValidation type=\"list\" allowBlank=\"1\" showInputMessage=\"0\" showErrorMessage=\"1\" sqref=\"F4:F450\" errorTitle=\"Valor no válido\" error=\"Seleccione una opción de la lista.\"><formula1>Listas!$A$2:$A$15</formula1></dataValidation>"
+
+Template file (read only): 2026-10-05 14:25:38 37764 bytes

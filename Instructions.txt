@@ -1,0 +1,165 @@
+# Task: Pre-fill a data-request template on Colombian protected areas from public sources
+
+## Context
+I am a researcher building a dataset of Colombian public protected areas (PAs) and candidate PAs. 
+For each area, I want to know when it entered the declaration pipeline (Resolución 1125 de 2015: 
+Fase I preparación, Fase II aprestamiento, Fase III declaratoria) and when it was declared. 
+I will send the template to Parques Nacionales Naturales (PNN) and to each regional 
+environmental authority (CAR) to fill in. Before sending it, I want to pre-fill everything 
+available from public sources so the authorities only need to supply what is missing.
+
+Scope: national and regional PUBLIC protected areas only. Exclude Reservas Naturales de la 
+Sociedad Civil (RNSC, private reserves) entirely. Also exclude marine protected areas, defined as 
+areas where more than 50% of the declared area (RUNAP "actos administrativos") is marine; areas 
+that are mostly land stay in, even if they have a marine strip (e.g., Tayrona).
+
+## Input
+- Template: `Colombia_PA_data_request_template.xlsx` in "C:\Users\wb578505\WBG_DEV\Green Water". Sheets: "Instrucciones", "Datos", 
+  "Diccionario", and a hidden sheet "Listas" that holds the dropdown options.
+- In "Datos": row 1 = column groups, row 2 = Spanish headers (numbered 1–34), 
+  row 3 = English headers, data starts at row 4. Read "Diccionario" for column definitions.
+
+## Sources
+1. RUNAP shapefile: https://storage.googleapis.com/pnn_geodatabase/runap/latest.zip
+2. RUNAP page for each area: https://runap.parquesnacionales.gov.co/area-protegida/{id} 
+   (the shapefile's URL field links to these). Each page has a timeline of administrative 
+   acts (act type, number, date, summary).
+3. Humboldt Institute list of prior expert opinions (conceptos previos) on regional 
+   declarations, grouped by CAR, with linked PDFs:
+   http://biblioteca.humboldt.org.co/es/boletines-y-comunicados/item/665-conceptos-ap
+4. PNN report on the national pipeline (5 new areas, 3 expansions), with phase and status:
+   https://www.parquesnacionales.gov.co/wp-content/uploads/2023/10/Anexo-4.-Estado-actual-del-avance-del-Portafolio-de-nuevas-a%CC%81reas-y-ampliaciones-del-a%CC%81mbito-de-gestio%CC%81n-nacional.pdf
+
+## General rules
+- Write R scripts in a scripts/ folder, numbered in run order (e.g., 01_runap_shapefile.R). Use the tidyverse style. Manage packages with renv. Comment each script so an R user can follow the logic.
+- Cache web requests to disk, rate-limit them (about 1 request per second), and set a 
+  descriptive User-Agent.
+- Never overwrite the template. Write to `output/Colombia_PA_data_request_prefilled.xlsx`.
+- Using openxlsx2, write a script 00_build_template.R that rebuilds the template from scratch to match Colombia_PA_data_request_template.xlsx exactly: the same four sheets, headers, column widths, fills, merged cells, frozen panes, the hidden "Listas" sheet and the dropdown validations. The output scripts then write data into this rebuilt workbook. Open the result and confirm the dropdowns work.
+- Never guess or invent a value. If a source is ambiguous, leave the cell blank and log the 
+  issue. Leave blank any cell that public sources cannot fill (do not write "No disponible"; 
+  that value is for the authorities).
+- Write dates as text in DD/MM/AAAA format, matching the template.
+- Record where every value came from: add a sheet "Fuentes" with one row per filled cell 
+  (row ID, column number, value, source URL or file, date accessed, notes).
+- STOP after each stage below. Show a short summary of the results and any problems, and 
+  wait for my approval before starting the next stage.
+
+## Stage 1: RUNAP shapefile
+- Download and read it (sf). Print all field names, the counts for each value of the 
+  condition field, and the counts by management category.
+- Drop RNSC. Also drop mostly-marine areas (more than 50% of the declared area is marine, using 
+  the shapefile's marine and total hectares from the administrative acts) and list the dropped areas 
+  for me to review. Keep all other national and regional public areas, whatever their condition, 
+  and record the condition value.
+- Fill: name (col 2), environmental authority (3), category (6), declared area in ha (32), 
+  RUNAP code (20), RUNAP registration date (21). Get department(s) and municipality(ies) 
+  (cols 4–5) from the shapefile if it has them; otherwise leave them blank and tell me (Stage 2 fills them from the RUNAP API).
+- Export the declared boundaries as one shapefile per area, and write the file or layer name in col 30.
+- The category dropdown in "Listas" has only regional categories. Add the national ones 
+  that appear in RUNAP (e.g., Parque Nacional Natural, Santuario de Fauna y Flora, Reserva 
+  Forestal Protectora Nacional, Distrito Nacional de Manejo Integrado, Área Natural Única, 
+  Vía Parque, Reserva Natural, Santuario de Flora) and extend the validation range to match.
+- Note: the RUNAP registration date is NOT the declaration date. Many older areas show 
+  2011 registration dates because that is when RUNAP was created.
+
+## Stage 2: RUNAP act timelines
+- Scrape every kept area's RUNAP page. First test 3 pages. If the timeline is not in the 
+  static HTML, open the page with chromote or find the underlying API request and call that directly. Tell me which approach you used.
+- Save every act to `data/intermediate/runap_acts.csv` (RUNAP ID, act type, number, date, 
+  full summary text).
+- Find the declaration act for each area. Fill declaration date (col 18) and act number 
+  (col 19). Fill process type (col 7: Nueva declaratoria / Ampliación / Recategorización) 
+  when the act text clearly says so. If an area has several acts (e.g., an earlier 
+  designation, then a recategorization, then an expansion), do not pick one; flag it for 
+  me in a review list.
+- If an act's text mentions a concepto previo with a date, record it but do not fill 
+  cols 16–17 yet (Stage 4 does that).
+- Fill department(s) (col 4) and municipality(ies) (col 5) from the RUNAP API that the
+  area page uses (`/v2/contextos/area/{id}`, political-division entries), because the shapefile
+  has no such fields. Separate multiple values with "; ". Leave blank if RUNAP lists none, and
+  log it. Leave out of the cells any entry whose overlap is under 1% of the area's total overlap
+  (slivers, usually a boundary mismatch), but always keep the largest entry. Record the overlap
+  area behind every name in Fuentes, including the left-out entries, and list the slivers in a CSV.
+  Never write RUNAP's "MARINO" label (its entry for the sea) in the cells; keep it in Fuentes only.
+
+## Stage 3: National pipeline
+- From the PNN report, add a row for each new area or expansion in process, with name, 
+  location, current phase (col 25), and status (col 24: En proceso), all as stated in the 
+  report.
+
+## Stage 4: Humboldt conceptos previos
+- Scrape the list: CAR, area name, and PDF link for each opinion. Download every PDF.
+- Extract text (pdftools). If a PDF has no text layer, list it as needing 
+  OCR or manual entry; do not OCR it automatically without asking me.
+- From each PDF, extract: the date of the authority's request (the radicado date, if 
+  stated), the opinion's issue date, and the result (Favorable / Favorable con 
+  recomendaciones / No favorable). Save all of this to an intermediate CSV, together with 
+  the text passage behind each value.
+- Match opinions to RUNAP rows using the CAR plus fuzzy name matching (normalize accents, 
+  case, and prefixes such as PNR, DRMI, RFPR, DCS). Output a match table with similarity 
+  scores. Fill cols 15–17 automatically only for high-confidence matches; list the rest 
+  for my review.
+- Opinions with no RUNAP match are candidate areas that may never have been declared. Add 
+  each one as a new row with the fields you have, with col 24 (Estado actual) left blank.
+- Some opinions on the list are for authorities other than Humboldt's own; other research 
+  institutes (e.g., SINCHI, IIAP, INVEMAR) may issue opinions in their regions. Check 
+  whether those institutes publish similar lists and tell me, but do not scrape them yet.
+
+## Stage 4: Humboldt conceptos previos (revised November 9, 2026)
+Original plan (not carried out): scrape the Humboldt list (source 3), download every PDF,
+extract dates and results with pdftools, and match opinions to RUNAP rows.
+What happened instead:
+- The Humboldt library site is down (timeouts and certificate errors), including the PDF
+  folder biblioteca.humboldt.org.co/images/documentos/pdf/ConceptosAPREG/.
+- The Internet Archive has no copy of the list page (es or en path) or of any PDF in that
+  folder. Its other archived PDFs from the site are unrelated publications.
+- Santiago requested the data from Humboldt by derecho de petición (30/10/2026). Humboldt
+  replied that it sends conceptos directly to the requesting authority and could not act
+  without the area and CAR names.
+- The text of the list page is still in Bing's index (both the es path above and
+  /en/biodiversity/item/665-conceptos-ap). It names 69 conceptos (titles only, no dates)
+  across 13 authorities: AMVA, CAM, CARDER, CARDIQUE, CDA, CDMB, CORANTIOQUIA,
+  CORMACARENA, CORNARE, CORPOBOYACÁ, CORPOCALDAS, CORPOCESAR, and five CORPOCHIVOR
+  areas published under a CORPOGUAJIRA heading. Sections from CORPOGUAVIO onward showed
+  only "under maintenance" even before the site went down, so the published list was
+  never complete.
+- Copilot transcribed this list, matched each title to RUNAP regional rows by CAR and name
+  (checked by hand), and built output/Humboldt_conceptos_request.xlsx. This was done
+  outside the R pipeline; no script reproduces it.
+Contents of Humboldt_conceptos_request.xlsx (197 rows, one per concepto, sorted by group
+and authority). The saved copy also has three internal sheets: "Humboldt list (Bing)" (full transcription, RUNAP matches, match confidence, and notes), "Undated (not sent)", and "Notes". Only the "Solicitud" sheet was sent to Santiago. Sent to Santiago on November 9, 2026 to forward to Humboldt:
+1. 11 conceptos on the list with no RUNAP match: candidate never-declared areas. Five of these are uncertain and need review before being added as new rows: DMI Acevedo and DMI Oceras (CAM) may be part of existing RUNAP areas or separate DMI proposals; Chicamocha (CORPOBOYACÁ) has no CORPOBOYACÁ match, and RUNAP's UMPALA - Cañón del Chicamocha (1877) is a CDMB area and probably different; Bosques (CORPOCALDAS) may refer to Los Bosques de la CHEC (494, declared 2002), which would imply a later process such as a recategorization; and the CDMB entries Trianon and Humedales Mitú repeat titles listed under AMVA and CDA, so they may be misfiled duplicates.
+2. 128 RUNAP regional areas with no concepto on the list, declared on or after
+01/07/2010 (Decreto 2372 de 2010), or undated but first registered in RUNAP in
+2015 or later (every dated area registered from 2015 on was declared after July 2010).
+3. 58 RUNAP areas matched to a concepto on the list (areas with two conceptos appear twice). Three matches are probable, not certain: San Juan (CARDER, 542), Guatape (CORNARE, 683), and Perija (CORPOCESAR, 1164; Perijá also has CORPOGUAJIRA areas 1156 and 1654).
+  Excluded: areas declared before 01/07/2010 that are not on the list, and 106 undated
+  areas first registered in RUNAP 2011–2014 (about half of the dated areas registered in
+  those years were declared before July 2010).
+  Humboldt is asked to fill: date the request was received, opinion date, result,
+  radicado/oficio number, and to attach copies of the conceptos where possible.
+Remaining steps once Humboldt replies:
+- Fill cols 15–17 in the prefilled file from Humboldt's reply. Log Humboldt's reply as the
+  source in Fuentes.
+- If PDFs arrive, extract text with pdftools and check the reported dates and results
+  against the documents. List PDFs with no text layer for OCR or manual entry.
+- Add each group 1 concepto as a new row, with col 24 (Estado actual) left blank.
+- Never-declared areas for authorities not on Humboldt's list must come from the CAR
+  data requests.
+- Check whether other research institutes (SINCHI, IIAP, INVEMAR) publish similar lists
+  of conceptos; do not scrape them yet.
+
+
+## Stage 5: Finalize
+- Shade every pre-filled cell light green (keep the yellow shading on the empty priority 
+  columns), and add one line to the "Instrucciones" sheet: green cells were pre-filled 
+  from public sources; please confirm or correct them.
+- Sort the rows with the fewest filled cells at the top, and leave 30 blank rows above them 
+  for candidate areas we do not know about.
+- Split the output into one file per authority (PNN plus each CAR), each with only its 
+  own rows plus the blank rows, along with the combined master file.
+- Write `output/README.md` describing the sources, scripts, run order, access dates, and 
+  known limitations, and list counts of rows and filled cells by column.
+-Make sure data request to PNN and each CAR asks them to include a row for each area for which the authority initiated a declaration process—at any stage, even if the declaration was never issued or has not yet been issued.
+- In the PNN file only: change the title in "Instrucciones" to "Solicitud de información: iniciativas de declaratoria de áreas protegidas nacionales", and add one line to "Instrucciones": for national areas, columns 15–17 refer to the concepto previo of the Academia Colombiana de Ciencias Exactas, Físicas y Naturales.
