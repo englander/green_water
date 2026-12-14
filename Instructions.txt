@@ -162,4 +162,14 @@ Remaining steps once Humboldt replies:
 - Write `output/README.md` describing the sources, scripts, run order, access dates, and 
   known limitations, and list counts of rows and filled cells by column.
 -Make sure data request to PNN and each CAR asks them to include a row for each area for which the authority initiated a declaration process—at any stage, even if the declaration was never issued or has not yet been issued.
+- Before splitting, make these text edits in the workbook (all files, including the master):
+  - "Instrucciones", item 6 (cell A12): replace the text with "6. Adjunte los shapefiles (.shp,
+    .shx, .dbf, .prj) y escriba el nombre de cada archivo en las columnas de geometría. Para el
+    polígono propuesto, envíe el delimitado en la Fase II, aunque difiera del declarado. Si la
+    delimitación no se terminó, envíe el polígono preliminar más reciente."
+  - "Diccionario", row for column 29: append to the Spanish description (col E) "Si la
+    delimitación no se terminó, el polígono preliminar más reciente." and to the English
+    description (col F) "If delimitation was not finished, the most recent draft boundary."
+  Locate cells by their content, not only by address, and stop if the text does not match what
+  is expected.
 - In the PNN file only: change the title in "Instrucciones" to "Solicitud de información: iniciativas de declaratoria de áreas protegidas nacionales", and add one line to "Instrucciones": for national areas, columns 15–17 refer to the concepto previo of the Academia Colombiana de Ciencias Exactas, Físicas y Naturales.
