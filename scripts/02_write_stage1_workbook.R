@@ -89,8 +89,9 @@ fills <- pmap(fill_spec, \(col, field, source_field, note) {
 # Later stages hand their cells over as data/intermediate/stage<N>_fills.csv (no sheet row:
 # the row is looked up here). Stage 2 adds cols 7, 18, 19 (04_scrape_runap_acts.R) and cols 4, 5 (05_fetch_runap_geography.R);
 # Stage 3 adds the cells of the PNN pipeline rows (07_pnn_pipeline.R).
+# Stage 4 (Humboldt) adds cols 15-17, 33, 34 and the candidate rows (16_write_humboldt_to_prefilled.R).
 # stage1_fills.csv then holds all cells written so far (02b compares the workbook with it).
-for (extra in file.path(dir_int, c("stage2_fills.csv", "stage2_geo_fills.csv", "stage3_fills.csv"))) {
+for (extra in file.path(dir_int, c("stage2_fills.csv", "stage2_geo_fills.csv", "stage3_fills.csv", "stage4_fills.csv"))) {
   if (!file.exists(extra)) next
   more <- read_csv(extra, col_types = cols(.default = col_character())) |>
     mutate(col = as.integer(col)) |>
@@ -133,6 +134,19 @@ write_runs(wb, "Fuentes", 3, 2:(n_f + 1), fills$value)
 write_runs(wb, "Fuentes", 4, 2:(n_f + 1), fills$source)
 write_runs(wb, "Fuentes", 5, 2:(n_f + 1), fills$accessed)
 write_runs(wb, "Fuentes", 6, 2:(n_f + 1), fills$note)
+
+# Humboldt statements about cells left blank (stage4_blank_notes.csv): Fuentes rows with an empty value, after the filled cells
+blank_file <- file.path(dir_int, "stage4_blank_notes.csv")
+if (file.exists(blank_file)) {
+  bn <- read_csv(blank_file, col_types = cols(.default = col_character()))
+  r2 <- n_f + 1 + seq_len(nrow(bn))
+  write_runs(wb, "Fuentes", 1, r2, bn$row_id)
+  write_runs(wb, "Fuentes", 2, r2, bn$col)            # text, e.g. "15-17" or "unlisted"
+  write_runs(wb, "Fuentes", 4, r2, bn$source)
+  write_runs(wb, "Fuentes", 5, r2, bn$accessed)
+  write_runs(wb, "Fuentes", 6, r2, bn$note)
+  n_f <- n_f + nrow(bn)
+}
 
 wb <- wb |>
   wb_add_font("Fuentes", paste0("A1:F", n_f + 1), name = "Arial", size = 11) |>

@@ -1,0 +1,38 @@
+PDF names not found in the folder: 0 
+
+Cells per column (cols 15-17, 33, 34) in the RUNAP rows and the new rows:
+# A tibble: 10 × 3
+     col `new row` `RUNAP row`
+   <int>     <int>       <int>
+ 1     2         8          NA
+ 2     3         8          NA
+ 3     4         5          NA
+ 4     5         7          NA
+ 5     6         6          NA
+ 6    15         7         122
+ 7    16         8         132
+ 8    17         6         130
+ 9    33         8         122
+10    34         8         132
+
+RUNAP rows filled: 133 | new rows: 8 | Fuentes notes on blank cells: 84 
+
+Humboldt rows by role and status:
+# A tibble: 10 × 3
+   role                    status                   n
+   <chr>                   <chr>                <int>
+ 1 no_runap_code           issued                  10
+ 2 no_runap_code           issued_no_competence     1
+ 3 no_runap_code           not_reviewed             1
+ 4 not_used_no_data        not_reviewed             2
+ 5 other_concepto_not_used issued                   7
+ 6 used                    concepto_no_copy         8
+ 7 used                    issued                 124
+ 8 used                    issued_no_competence     1
+ 9 used                    not_reviewed            40
+10 used                    outside_jurisdiction     5
+
+Humboldt rows with no RUNAP code (not joined): 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16 
+Humboldt RUNAP codes not in the prefilled file: 0 
+Receipt after issue date (flagged):  
+Pdf names written that are not in the folder: 0 

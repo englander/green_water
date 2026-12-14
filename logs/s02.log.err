@@ -1,13 +1,10 @@
 Warning messages:
 1: package 'tidyverse' was built under R version 4.5.3 
-2: package 'ggplot2' was built under R version 4.5.3 
-3: package 'tibble' was built under R version 4.5.3 
-4: package 'tidyr' was built under R version 4.5.3 
-5: package 'readr' was built under R version 4.5.3 
-6: package 'purrr' was built under R version 4.5.3 
-7: package 'dplyr' was built under R version 4.5.3 
-8: package 'stringr' was built under R version 4.5.3 
-9: package 'forcats' was built under R version 4.5.3 
-10: package 'lubridate' was built under R version 4.5.3 
-Warning message:
-package 'openxlsx2' was built under R version 4.5.3 
+2: package 'tibble' was built under R version 4.5.3 
+3: package 'tidyr' was built under R version 4.5.3 
+4: package 'readr' was built under R version 4.5.3 
+5: package 'purrr' was built under R version 4.5.3 
+6: package 'dplyr' was built under R version 4.5.3 
+7: package 'stringr' was built under R version 4.5.3 
+8: package 'forcats' was built under R version 4.5.3 
+9: package 'lubridate' was built under R version 4.5.3 
