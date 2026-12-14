@@ -1,0 +1,260 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+Rows with data: 199 | first/last Excel row: 5 203 
+
+=== Cell comments: 9 messages on 8 cells ===
+# A tibble: 9 × 6
+  excel_row column ref   author                       written            
+      <int> <chr>  <chr> <chr>                        <chr>              
+1        44 F      F44   Leidy Nayive Cuastumal Caipe 2026-12-02 22:20:25
+2        62 F      F62   Leidy Nayive Cuastumal Caipe 2026-12-01 01:01:24
+3       100 P      P100  Leidy Nayive Cuastumal Caipe 2026-11-30 23:05:14
+4       100 P      P100  Lorena Vargas Barrera        2026-12-07 11:55:53
+5       149 H      H149  Leidy Nayive Cuastumal Caipe 2026-12-01 00:47:21
+6       156 H      H156  Leidy Nayive Cuastumal Caipe 2026-11-30 22:08:52
+7       161 F      F161  Lorena Vargas Barrera        2026-12-07 01:06:38
+8       189 F      F189  Lorena Vargas Barrera        2026-12-07 11:20:32
+9       191 H      H191  Leidy Nayive Cuastumal Caipe 2026-11-30 22:52:50
+  text                                                                          
+  <chr>                                                                         
+1 RFPR                                                                          
+2 el concepto aparece como RFPR                                                 
+3 en la tabal de conceptos hay dos con fechas de 2014 y 2015, el que esta aqui …
+4 En la base de datos original apareen dos, uno como RFPR y el otro como DRMI, …
+5 Santa Rosa de Viterbo, Cerinza, Belén y Tutazá                                
+6 revisar los Municipios, en el concepto no menciona Miraflores                 
+7 El que se tiene es una RFPR y no es DRMI                                      
+8 En la base de datos uno aparece como DCS el sapo y el otro como DRMI, como ha…
+9 en el concepto menciona Santa Fe de Antioquia, Caicedo, Anzá                  
+
+=== Comparison with the table we sent ===
+Rows we sent: 197 | rows in Humboldt's table: 199 
+Rows added by Humboldt (blank N°) at Excel rows: 8, 25 
+Sent N° missing from Humboldt's table: none 
+Values we had sent in columns L-P (should be none): 0 
+Changed cells in columns A-K and Q: 17 
+# A tibble: 5 × 3
+  col   header                      n
+  <chr> <chr>                   <int>
+1 D     Nombre del área (RUNAP)     1
+2 F     Categoría                   2
+3 G     Departamento(s)             2
+4 H     Municipio(s)               11
+5 Q     Nota del solicitante        1
+# A tibble: 16 × 7
+   n_humboldt sent_row humboldt_row col   header                 
+        <int>    <dbl>        <int> <chr> <chr>                  
+ 1          4        8            9 G     Departamento(s)        
+ 2          4        8            9 H     Municipio(s)           
+ 3         11       15           16 F     Categoría              
+ 4         11       15           16 G     Departamento(s)        
+ 5         11       15           16 H     Municipio(s)           
+ 6         64       68           70 H     Municipio(s)           
+ 7         86       90           92 H     Municipio(s)           
+ 8         90       94           96 H     Municipio(s)           
+ 9        105      109          111 D     Nombre del área (RUNAP)
+10        105      109          111 H     Municipio(s)           
+11        106      110          112 H     Municipio(s)           
+12        141      145          147 H     Municipio(s)           
+13        142      146          148 H     Municipio(s)           
+14        154      158          160 H     Municipio(s)           
+15        167      171          173 H     Municipio(s)           
+16        174      178          180 F     Categoría              
+   sent_value                                         
+   <chr>                                              
+ 1 <NA>                                               
+ 2 <NA>                                               
+ 3 <NA>                                               
+ 4 <NA>                                               
+ 5 <NA>                                               
+ 6 SONSÓN; NARIÑO; ARGELIA                            
+ 7 TIMBIQUÍ; LÓPEZ                                    
+ 8 BELLO; SAN PEDRO; COPACABANA; GIRARDOTA; DON MATÍAS
+ 9 BRUT Nativos                                       
+10 ROLDANILLO; LA UNIóN; BOLíVAR; TORO                
+11 JAMUNDÍ; VILLA RICA; PUERTO TEJADA                 
+12 RONDÓN; TOCA; SIACHOQUE; PESCA; TUTA               
+13 CÓMBITA; ARCABUCO; GÁMBITA                         
+14 SANTA ROSA DE CABAL; DOSQUEBRADAS                  
+15 ALEJANDRÍA; SAN ROQUE; SANTO DOMINGO               
+16 Parque Natural Regional (PNR)                      
+   humboldt_value                                              
+   <chr>                                                       
+ 1 CALDAS                                                      
+ 2 MANIZALES                                                   
+ 3 Área de Recreación                                          
+ 4 ANTIOQUIA                                                   
+ 5 ENVIGADO                                                    
+ 6 SONSÓN; NARIÑO; ARGELIA:ABEJORRAL                           
+ 7 TIMBIQUÍ; LÓPEZ DEL MICAY                                   
+ 8 BELLO; SAN PEDRO DE LOS MILAGROS; COPACABANA; GIRARDOTA; ...
+ 9 RUT Nativos                                                 
+10 ROLDANILLO; LA UNIóN; TORO                                  
+11 JAMUNDÍ                                                     
+12 RONDÓN; TOCA; SIACHOQUE; PESCA; TUTA;FIRAVITOBA             
+13 CÓMBITA; ARCABUCO; SOTAQUIRÁ                                
+14 SANTA ROSA DE CABAL; DOSQUEBRADAS;PEREIRA;MARSELLA          
+15 ALEJANDRÍA; SAN ROQUE; SANTO DOMINGO;SAN RAFAEL             
+16 Distrito Regional de Manejo Integrado (DRMI)                
+
+Added rows:
+# A tibble: 2 × 8
+  excel_row group authority                                    
+      <int> <int> <chr>                                        
+1         8     1 Corporación Autónoma Regional de Caldas      
+2        25     2 Corporación Autónoma Regional de Cundinamarca
+  area_name_runap                                 concepto_title      runap_code
+  <chr>                                           <chr>               <chr>     
+1 <NA>                                            Cuchilla de Corozal <NA>      
+2 Complejo Lagunar de Fúquene, Cucunubá y Palacio <NA>                <NA>      
+  result    humboldt_comments
+  <chr>     <chr>            
+1 Favorable <NA>             
+2 Favorable <NA>             
+
+Notes in column Q changed or added by Humboldt (not a note we sent):
+# A tibble: 1 × 7
+  n_humboldt sent_row humboldt_row col   header               sent_value
+       <int>    <dbl>        <int> <chr> <chr>                <chr>     
+1         12       16           17 Q     Nota del solicitante <NA>      
+  humboldt_value                      
+  <chr>                               
+1 Este concepto se repite en la fila 2
+
+=== Status counts (from L-N, plus P for 'no copy') ===
+# A tibble: 5 × 2
+  status                   n
+  <chr>                <int>
+1 concepto_no_copy         8
+2 issued                 141
+3 issued_no_competence     2
+4 not_reviewed            43
+5 outside_jurisdiction     5
+
+By group:
+# A tibble: 3 × 6
+  group issued issued_no_competence not_reviewed concepto_no_copy
+  <int>  <int>                <int>        <int>            <int>
+1     1     10                    1            1                0
+2     2     77                    0           39                8
+3     3     54                    1            3                0
+# ℹ 1 more variable: outside_jurisdiction <int>
+
+Result values (column N):
+# A tibble: 4 × 2
+  result                   n
+  <chr>                <int>
+1 Favorable              142
+2 No disponible           49
+3 No favorable             6
+4 No tiene competencia     2
+
+Column P values that are not a file name:
+# A tibble: 1 × 2
+  pdf_file          n
+  <chr>         <int>
+1 No disponible     7
+
+=== Compared with Humboldt's email ===
+# A tibble: 6 × 3
+  status               table email
+  <chr>                <int> <dbl>
+1 concepto_no_copy         8     7
+2 issued                 141   141
+3 issued_no_competence     2    NA
+4 not_reviewed            43    43
+5 outside_jurisdiction     5     5
+6 TOTAL                  199   196
+
+=== How the dates were read ===
+# A tibble: 5 × 3
+  form              `L (received)` `M (issued)`
+  <chr>                      <int>        <int>
+1 malformed                      1            0
+2 serial                       133          149
+3 slash_month_first              6            1
+4 statement                     59            1
+5 blank                          0           48
+
+=== Review flags ===
+# A tibble: 19 × 2
+   flag                                          n
+   <chr>                                     <int>
+ 1 category_changed_by_humboldt                  2
+ 2 category_vs_file_name                         2
+ 3 concepto_after_declaration_act                7
+ 4 concepto_data_but_no_pdf_name                 2
+ 5 date_L_slash_parsed                           6
+ 6 date_L_unparsed                               1
+ 7 date_M_slash_parsed                           1
+ 8 duplicate_row                                 2
+ 9 group23_no_runap_code                         1
+10 humboldt_comment                              8
+11 long_gap_receipt_to_issue                     1
+12 no_copy_by_result_only                        1
+13 radicado_may_have_lost_digits                14
+14 receipt_after_issue                           6
+15 receipt_date_not_available                   11
+16 result_not_in_template_dropdown               2
+17 runap_code_several_conceptos                 14
+18 same_pdf_in_several_rows                      4
+19 shared_radicado_dates_diff_area_or_result     6
+
+=== Template columns 15-17 (Diccionario) ===
+# A tibble: 3 × 4
+  `#`   Columna                              
+  <chr> <chr>                                
+1 15    Fecha de solicitud de concepto previo
+2 16    Fecha del concepto previo            
+3 17    Sentido del concepto previo          
+  Descripción                                                              
+  <chr>                                                                    
+1 Fecha en que se solicitó el concepto previo al instituto de investigación
+2 Fecha en que se emitió el concepto previo                                
+3 Resultado del concepto previo                                            
+  Opciones                                                                      
+  <chr>                                                                         
+1 Texto libre / fecha                                                           
+2 Texto libre / fecha                                                           
+3 Favorable; Favorable con recomendaciones; No favorable; Pendiente; No solicit…
+
+Template dropdown for column 17: Favorable | Favorable con recomendaciones | No favorable | Pendiente | No solicitado | No disponible 
+Humboldt results missing from the dropdown: No tiene competencia 
+
+All template columns (to look for a home for radicado / PDF name):
+# A tibble: 34 × 3
+   `#`   Grupo              Columna                                    
+   <chr> <chr>              <chr>                                      
+ 1 1     Identificación     Código interno                             
+ 2 2     Identificación     Nombre del área                            
+ 3 3     Identificación     Autoridad ambiental                        
+ 4 4     Identificación     Departamento(s)                            
+ 5 5     Identificación     Municipio(s)                               
+ 6 6     Identificación     Categoría propuesta                        
+ 7 7     Identificación     Tipo de proceso                            
+ 8 8     Fechas del proceso Fecha de inicio de la iniciativa           
+ 9 9     Fechas del proceso Fecha de socialización inicial             
+10 10    Fechas del proceso Fecha de delimitación                      
+11 11    Fechas del proceso ¿Requirió consulta previa?                 
+12 12    Fechas del proceso Fecha de inicio de consulta previa         
+13 13    Fechas del proceso Fecha de cierre de consulta previa         
+14 14    Fechas del proceso Fecha del documento síntesis               
+15 15    Fechas del proceso Fecha de solicitud de concepto previo      
+16 16    Fechas del proceso Fecha del concepto previo                  
+17 17    Fechas del proceso Sentido del concepto previo                
+18 18    Fechas del proceso Fecha del acto de declaratoria             
+19 19    Fechas del proceso Número del acto de declaratoria            
+20 20    Fechas del proceso Código RUNAP                               
+21 21    Fechas del proceso Fecha de inscripción en RUNAP              
+22 22    Fechas del proceso Fecha de adopción del plan de manejo       
+23 23    Fechas del proceso Fechas estimadas                           
+24 24    Estado y motivos   Estado actual                              
+25 25    Estado y motivos   Fase actual                                
+26 26    Estado y motivos   Fecha de última actuación                  
+27 27    Estado y motivos   Motivo principal de demora o suspensión    
+28 28    Estado y motivos   Fuente de financiación                     
+29 29    Geometría          Nombre del shapefile del polígono propuesto
+30 30    Geometría          Nombre del shapefile del polígono declarado
+31 31    Geometría          Área propuesta (ha)                        
+32 32    Geometría          Área declarada (ha)                        
+33 33    Soporte            Documentos soporte                         
+34 34    Soporte            Observaciones                              
