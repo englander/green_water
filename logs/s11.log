@@ -1,0 +1,8 @@
+Wrote 63 proposals
+# A tibble: 4 × 2
+  tag             n
+  <chr>       <int>
+1 CHECK          12
+2 CHOOSE         11
+3 NO PROPOSAL    23
+4 PROPOSE        17

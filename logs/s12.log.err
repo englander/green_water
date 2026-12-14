@@ -1,0 +1,44 @@
+Warning messages:
+1: package 'tidyverse' was built under R version 4.5.3 
+2: package 'tibble' was built under R version 4.5.3 
+3: package 'tidyr' was built under R version 4.5.3 
+4: package 'readr' was built under R version 4.5.3 
+5: package 'purrr' was built under R version 4.5.3 
+6: package 'dplyr' was built under R version 4.5.3 
+7: package 'stringr' was built under R version 4.5.3 
+8: package 'forcats' was built under R version 4.5.3 
+9: package 'lubridate' was built under R version 4.5.3 
+Using poppler version 26.01.0
+Warning message:
+package 'pdftools' was built under R version 4.5.3 
+Warning message:
+package 'tesseract' was built under R version 4.5.3 
+OCR: Concepto_RFPR_Manantial_de_Cañaverales.pdf
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+OCR: Copia de Concepto previo CRA Rosales.pdf
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+OCR: Copia de Concepto previo DMILuriza_CRA.pdf
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+Image too small to scale!! (2x36 vs min width of 3)
+Line cannot be recognized!!
+OCR: Concepto_Previo_DRMI_El_Chilcal.pdf
+OCR: Concepto_ RFPR_La_Montaña.pdf
+OCR: Concepto_Previo_DRMI_Ciénagas_De_Barbacoas.pdf
+Warning message:
+There were 4 warnings in `mutate()`.
+The first warning was:
+ℹ In argument: `ex = map(text, extract_all)`.
+Caused by warning in `vec_if_else()`:
+! NAs introduced by coercion
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 3 remaining warnings. 

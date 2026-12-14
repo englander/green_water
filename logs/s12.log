@@ -1,0 +1,83 @@
+
+OCR chars:
+# A tibble: 6 × 3
+  humboldt_row pdf_file                                      chars
+         <int> <chr>                                         <int>
+1           59 Concepto_RFPR_Manantial_de_Cañaverales.pdf    22271
+2           86 Copia de Concepto previo CRA Rosales.pdf      29173
+3           87 Copia de Concepto previo DMILuriza_CRA.pdf    16613
+4          114 Concepto_Previo_DRMI_El_Chilcal.pdf           24783
+5          169 Concepto_ RFPR_La_Montaña.pdf                 16634
+6          186 Concepto_Previo_DRMI_Ciénagas_De_Barbacoas... 38287
+
+===== 59 Manantial de Cañaverales | H: rec 29/10/2010 issued 14/10/2010 oficio 1972 result Favorable 
+# A tibble: 4 × 4
+  field        value      how                           candidates
+  <chr>        <chr>      <chr>                         <chr>     
+1 issue_date   <NA>       <NA>                          <NA>      
+2 request_date 29/09/???? received date                 29/09/????
+3 result       Favorable  concepto previo ... favorable <NA>      
+4 oficio       <NA>       <NA>                          <NA>      
+START: l | ¡ESJA y” Ls. INSTITUTO DE INVESTIGACIÓN DE RECURSOS BIOLÓGICOS ETE E-= | e >” La JN. l - E eos "oro 3.) A o 2010 Año internacional.do la Diversidad Biolggica ] ET | o Bogotá.D.C..14 VET 20%) o | | eutdóp 19 12 o | ] Doctor... o ] 2% o 0% o ARCESIO. JOSE ROMERO PEREZ ÓN l l A Director General. : | o | . Corpoguagira. | o o Ñ | o ¿Ora TATZEZO o o «Riohacha: * : a A o o o | (2) O Ref: Concepto Previo declaratoria Reserva Forestal Protectora '''  
+STAMPS: frecen  | frece  | frece  | frece  
+
+===== 114 El Chilcal | H: rec 18/11/2015 issued 26/01/2015 oficio 141 result Favorable 
+# A tibble: 4 × 4
+  field        value      how                          
+  <chr>        <chr>      <chr>                        
+1 issue_date   <NA>       <NA>                         
+2 request_date 03/12/2014 received date                
+3 result       Favorable  concepto previo ... favorable
+4 oficio       <NA>       <NA>                         
+  candidates                        
+  <chr>                             
+1 <NA>                              
+2 03/12/2014; 18/11/????; 01/12/????
+3 <NA>                              
+4 <NA>                              
+START: IN | . 3) -EETAIE po F4 205: y 28 md . » .» . po. SY - SY Q= Instituto de Investigación de Recursos Biológicos : Y E” Alexander von Humboldt Radicado: “+ ú 141 Bogotá. D.C. 98 ER? O Doctor : OSCAR LIBARDO CAMPO VELASCO Director General Corporación Autónoma Regional del Valle del Cauca-CVC Carrera 56 N*. 11-36 Cali, Valle del Cauca Ref: Concepto Previo declaratoria Distrito de Manejo Integrado El Chilcal Apreciado doctor Campo, En respuesta a su c 
+STAMPS:  
+
+===== 169 La Montaña | H: rec 07/04/2026 issued 18/07/2014 oficio 1243 result Favorable 
+# A tibble: 4 × 4
+  field        value how   candidates
+  <chr>        <chr> <chr> <chr>     
+1 issue_date   <NA>  <NA>  <NA>      
+2 request_date <NA>  <NA>  <NA>      
+3 result       <NA>  <NA>  <NA>      
+4 oficio       <NA>  <NA>  <NA>      
+START: CS A. > CEFLODOOZ8 LIN] ¿OLZOZE (LS) :x8d | erquojo) “ya "10608 60-S LEVBZANLO RO Dun Bss '“anboy ues ap ordiolun|y ¡ap ¡ero ojuowIed Jep aed esapisuos es eale ja anb euorguau as ajuaueuoloIpy ¡enmppnayse eoibojoda pepinijpoauos Á pepinijejuasalda! ap solejuo e opuardapago eoue [ep uoIDenmasuos ej suodold as Jejnoned uy “sesjequy sepibajold sealy op ¡Ru0IBay eula]sis opeuluousp ¡euoibal uoreouejd ep osasold ¡ep ayed asey['enb ese ou09 'euejuol 87 
+STAMPS:  
+
+===== 86 Los Rosales | H: rec 07/01/2014 issued 11/06/2014 oficio 1173 result Favorable 
+# A tibble: 4 × 4
+  field        value      how                           candidates
+  <chr>        <chr>      <chr>                         <chr>     
+1 issue_date   <NA>       <NA>                          <NA>      
+2 request_date 07/01/2014 received date                 07/01/2014
+3 result       Favorable  concepto previo ... favorable <NA>      
+4 oficio       <NA>       <NA>                          <NA>      
+START: ANI L == Tr e ODIA TVISLIVA Meda llana: E de 3. tastítuto de investigación de Recursos Biológicos a Alexander von Humboldt Radicado 2 3.1173 Bogotá, D.C. 1130. 201 Doctor ALBERTO ESCOLAR VEGA Director General Corporación Autónoma Regional del Atlántico-CRA Calle 66 No. 54-43 Barranquilla, Atlántico Ref: Concepto previo declaratoria P rque Natural Regional Los Rosales Respetado doctor Escolar, En respuesta a su comunicación recibida el pasado 7 de 
+STAMPS: frecuenc 
+
+===== 87 Luriza | H: rec 23/05/2011 issued 30/06/2011 oficio 932 result Favorable 
+# A tibble: 4 × 4
+  field        value      how                           candidates
+  <chr>        <chr>      <chr>                         <chr>     
+1 issue_date   <NA>       <NA>                          <NA>      
+2 request_date 23/05/2011 oficio date (not receipt)     <NA>      
+3 result       Favorable  concepto previo ... favorable <NA>      
+4 oficio       <NA>       <NA>                          <NA>      
+START: ANN INSTITUTO DE INVESTIGACIÓN DE RECURSOS BIOLÓGICOS +; ES Ad vé ALEXANDER VON HUMBOLDT REG slo ios hasi A To Radicado: * 4939 j Bogotá. D.C. 30 JUN 200 Doctor ALBERTO ESCOLAR Ñ : . Director General Corporación Autónoma Regional del Atlántico Barranquilla - Ref: Concepto Previo declaratoria Distrito Regional de Manejo Integrado Luriza Apreciado doctor, En respuesta a su comunicación del pasado 23 de mayo de 2011, en la que nos solicita rendir co 
+STAMPS:  
+
+===== 186 Ciénaga de Barbacoas | H: rec 07/12/2016 issued 12/05/2017 oficio 703 result Favorable 
+# A tibble: 4 × 4
+  field        value      how                           candidates
+  <chr>        <chr>      <chr>                         <chr>     
+1 issue_date   <NA>       <NA>                          <NA>      
+2 request_date 27/12/2016 received date                 27/12/2016
+3 result       Favorable  concepto previo ... favorable <NA>      
+4 oficio       <NA>       <NA>                          <NA>      
+START: o y Ek < dí cp Ne 7 ER Instituto de Investigación de Recursos Biológicos : =— Alexander von Humboldt -Ñ amo "NU 4 4 TI. Radicado: Bogotá. D.C. Señor . ALEJANDRO GONZALEZ VALENCIA Director General Corporación Autónoma Regional del Centro de Antioquia - CORANTIOQUIA Carrera 65 No 44 - 32 Medellín - Antioquia Ref: Concepto Previo - declaratoria Distrito Regional de Manejo Integrado Ciénagas de Barbacoas. Apreciado Director, En respuesta a su oficio  
+STAMPS: frece  
