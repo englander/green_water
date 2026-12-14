@@ -1,0 +1,60 @@
+- The project is out-of-sync -- use `renv::status()` for details.
+
+OCR text length (characters) per file:
+# A tibble: 4 × 3
+  humboldt_row pdf_file                                           chars
+         <int> <chr>                                              <int>
+1            9 Concepto_previo_DCS_Corpocaldas_Quebrada_el_Per... 17396
+2           35 Concepto_Previo_PNR_Páramo_Paja_Blanca.pdf         19882
+3          146 Concepto_Previo_PNR_Cortadera(2013).pdf            22512
+4          182 Concepto_PNR_Ceibal.pdf                            24164
+
+OCR results vs Humboldt's table:
+# A tibble: 16 × 7
+   humboldt_row field        humboldt_value pdf_value  candidates
+          <int> <chr>        <chr>          <chr>      <chr>     
+ 1            9 issue_date   21/08/2012     21/08/2012 <NA>      
+ 2            9 request_date <NA>           <NA>       <NA>      
+ 3            9 result       Favorable      Favorable  <NA>      
+ 4            9 oficio       1005           1005       <NA>      
+ 5           35 issue_date   25/11/2013     25/11/2013 <NA>      
+ 6           35 request_date <NA>           <NA>       <NA>      
+ 7           35 result       Favorable      Favorable  <NA>      
+ 8           35 oficio       1798           <NA>       <NA>      
+ 9          146 issue_date   21/03/2013     21/03/2013 <NA>      
+10          146 request_date <NA>           <NA>       <NA>      
+11          146 result       Favorable      Favorable  <NA>      
+12          146 oficio       444            <NA>       <NA>      
+13          182 issue_date   08/05/2013     08/05/2013 <NA>      
+14          182 request_date <NA>           <NA>       <NA>      
+15          182 result       Favorable      Favorable  <NA>      
+16          182 oficio       654            <NA>       <NA>      
+   comparison       note 
+   <chr>            <chr>
+ 1 agree            <NA> 
+ 2 both_blank       <NA> 
+ 3 agree            <NA> 
+ 4 agree            <NA> 
+ 5 agree            <NA> 
+ 6 both_blank       <NA> 
+ 7 agree            <NA> 
+ 8 not_found_in_pdf <NA> 
+ 9 agree            <NA> 
+10 both_blank       <NA> 
+11 agree            <NA> 
+12 not_found_in_pdf <NA> 
+13 agree            <NA> 
+14 both_blank       <NA> 
+15 agree            <NA> 
+16 not_found_in_pdf <NA> 
+
+Passages:
+[ 9 issue_date ] Date at the very top of Concepto_previo_DCS_Corpocaldas_Quebrada_el_Perro.pdf, below 'Radicado No. 1005' 
+[ 9 result ]  id 2 Mo E AAN ! ] Na Si | 00 >: | | mandato establecido en el artículo 39 del Decreto 2372 de 2010, emite un CONCEPTO | PREVIO FAVORABLE PARA LA DECLARATORIA DEL DISTRITO DE CONSERVACIÓN | DE SUELOS MICROCUENCA ALTA DE LA QUEBRADA EL PERRO. | II, 
+[ 9 oficio ] Radicado No. 1005 at the top of Concepto_previo_DCS_Corpocaldas_Quebrada_el_Perro.pdf, above the date 
+[ 35 issue_date ] Date at the top of Concepto_Previo_PNR_Páramo_Paja_Blanca.pdf 
+[ 35 result ] orio nacional, y en cumplimiento del mandato establecido en el artículo 39 del Decreto 2372 de 2010, emitimos CONCEPTO PREVIO FAVORABLE PARA LA DECLARATORIA DEL PARQUE REGIONAL NATURAL PARAMO DE PAJA BLANCA. | A « M | e A Ye WM 0 ION acia Calle  
+[ 146 issue_date ] Date at the top of Concepto_Previo_PNR_Cortadera(2013).pdf 
+[ 146 result ] orio nacional, y en cumplimiento del mandato establecido en el artículo 39 del Decreto 2372 de 2010, emitimos CONCEPTO PREVIO FAVORABLE PARA LA DECLARATORIA DEL PARQUE REGIONAL NATURAL PARAMO DE CORTADERA. | ll. CONSIDERACIONES FINALES | El pres 
+[ 182 issue_date ] c A > y ml ON ME E AE | anos on i : : Radicado IA Y 654... A To . A A ARA 1 14 ! . or . | Bogotá, D.C. 08 MAYO 2013 | RE | l : ' ES po A a dar e mo: o DN os OS a. op q : : Doctor':. AAA, - ala - E A DAS A  
+[ 182 result ] orio nacional, y en cumplimiento del mandato establecido en el artículo 39 del Decreto 2372 de 2010, emitimos CONCEPTO PREVIO FAVORABLE PARA LA DECLARATORIA DEL PARQUE REGIONAL NATURAL BOSQUE SECO EL CEIBAL-MONO TITI. ll. CONSIDERACIONES FINALES 

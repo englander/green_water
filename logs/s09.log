@@ -1,0 +1,62 @@
+Files in folder: 143 | distinct names in column P: 139 | rows with a name: 141 
+Rows whose column-P name matches a file: 141 
+
+Names in column P with NO file in the folder (0):
+# A tibble: 0 × 1
+# ℹ 1 variable: pdf_file <chr>
+
+Files in the folder that NO column-P name matches (4):
+# A tibble: 4 × 1
+  file                                                   
+  <chr>                                                  
+1 Concepto previo CDMB Santurbán 2.pdf                   
+2 Concepto_Previo_Ampliación_DRMI_Cuchilla_Los_Cedros.pdf
+3 Concepto_previo_Bajo_Cauca_Nechí.docx.pdf              
+4 Concepto_RFPR_Yeguas.pdf                               
+
+Proposed matches (to confirm; nothing is auto-matched):
+# A tibble: 0 × 5
+# ℹ 5 variables: rows <chr>, column_P_name <chr>, rank <int>, candidate_file <chr>, similarity <dbl>
+
+Names used in more than one row:
+# A tibble: 2 × 2
+  pdf_file                                rows    
+  <chr>                                   <chr>   
+1 Concepto_DCS_Bosques_El_Gigante.pdf     6, 17   
+2 Concepto_Previo_DRMI_Viaho_Guayabal.pdf 175, 176
+
+PDFs read: 141 | with a text layer: 85 | NO text layer (need OCR or manual entry): 56 
+Skipped (rows 15, 168 ):  Concepto_previo_Humedales_Mitú_CDA.pdf; Concepto_previo_ampliación_DMI Guatape.pdf 
+
+=== PDF status of the rows to check ===
+# A tibble: 4 × 2
+  pdf_status                              n
+  <chr>                               <int>
+1 no_pdf_named_by_humboldt               10
+2 no_text_layer_(needs_OCR_or_manual)    55
+3 skipped_read_manually_by_user           2
+4 text_extracted                         84
+
+=== Comparison by field (rows with extracted text) ===
+# A tibble: 4 × 7
+  field        agree both_blank disagree not_found_in_pdf ambiguous_several_da…¹
+  <chr>        <int>      <int>    <int>            <int>                  <int>
+1 issue_date      23          1        8               52                      0
+2 oficio          31          0        1               52                      0
+3 request_date    41          0        9               25                      8
+4 result          69          0        1               14                      0
+# ℹ abbreviated name: ¹​ambiguous_several_dates_in_pdf
+# ℹ 1 more variable: pdf_has_only_oficio_date <int>
+
+=== Files in the folder named by no row: possible Humboldt rows (same issue date or oficio) ===
+# A tibble: 3 × 3
+  file                                                    issue_date
+  <chr>                                                   <chr>     
+1 Concepto_Previo_Ampliación_DRMI_Cuchilla_Los_Cedros.pdf 28/04/2021
+2 Concepto_previo_Bajo_Cauca_Nechí.docx.pdf               <NA>      
+3 Concepto_RFPR_Yeguas.pdf                                28/04/2021
+  oficio         
+  <chr>          
+1 <NA>           
+2 202304400015702
+3 <NA>           

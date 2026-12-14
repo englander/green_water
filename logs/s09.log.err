@@ -1,0 +1,36 @@
+Warning messages:
+1: package 'tidyverse' was built under R version 4.5.3 
+2: package 'tibble' was built under R version 4.5.3 
+3: package 'tidyr' was built under R version 4.5.3 
+4: package 'readr' was built under R version 4.5.3 
+5: package 'purrr' was built under R version 4.5.3 
+6: package 'dplyr' was built under R version 4.5.3 
+7: package 'stringr' was built under R version 4.5.3 
+8: package 'forcats' was built under R version 4.5.3 
+9: package 'lubridate' was built under R version 4.5.3 
+Using poppler version 26.01.0
+Warning message:
+package 'pdftools' was built under R version 4.5.3 
+
+Attaching package: 'stringdist'
+
+The following object is masked from 'package:tidyr':
+
+    extract
+
+Warning message:
+package 'stringdist' was built under R version 4.5.2 
+Warning message:
+There were 67 warnings in `mutate()`.
+The first warning was:
+ℹ In argument: `ex = map(text, extract_all)`.
+Caused by warning in `vec_if_else()`:
+! NAs introduced by coercion
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 66 remaining warnings. 
+Warning message:
+There were 56 warnings in `mutate()`.
+The first warning was:
+ℹ In argument: `note = if_else(...)`.
+Caused by warning in `vec_if_else()`:
+! NAs introduced by coercion
+ℹ Run `dplyr::last_dplyr_warnings()` to see the 55 remaining warnings. 
