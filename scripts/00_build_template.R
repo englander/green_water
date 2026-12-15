@@ -82,7 +82,7 @@ COLUMNAS <- tibble::tribble(
   "Tipo de proceso", "Process type", "Declaratoria nueva, ampliación de un área existente o recategorización", "New area, expansion, or recategorization", "proceso", TRUE, 20,
   "Fecha de inicio de la iniciativa", "Initiative start date", "Fecha en que el área se identificó formalmente como prioridad (acta, plan de acción, convenio o contrato)", "Date the area was formally identified as a priority (board act, work plan, agreement or contract)", NA, TRUE, 18,
   "Fecha de socialización inicial", "First stakeholder engagement date", "Fecha de la primera reunión o comunicación con actores locales", "Date of first meeting or notice to local actors", NA, FALSE, 18,
-  "Fecha de delimitación", "Delimitation date", "Fecha en que se definió el polígono propuesto (Fase II)", "Date the proposed boundary was finalized (Phase II)", NA, TRUE, 18,
+  "Fecha de delimitación", "Delimitation date", "Fecha del polígono propuesto de la columna 29: fecha en que se terminó la delimitación en la Fase II o, si no se terminó, fecha del borrador enviado.", "Date of the proposed boundary in column 29: date delimitation was finished in Phase II or, if not finished, date of the draft sent.", NA, TRUE, 18,
   "¿Requirió consulta previa?", "Prior consultation required?", "¿Se requirió consulta previa con comunidades étnicas?", "Was prior consultation with ethnic communities required?", "consulta", FALSE, 16,
   "Fecha de inicio de consulta previa", "Prior consultation start date", "Fecha de inicio de la consulta previa (si aplica)", "Start date of prior consultation (if applicable)", NA, FALSE, 18,
   "Fecha de cierre de consulta previa", "Prior consultation end date", "Fecha de protocolización o cierre de la consulta previa (si aplica)", "End date of prior consultation (if applicable)", NA, FALSE, 18,
@@ -97,11 +97,11 @@ COLUMNAS <- tibble::tribble(
   "Fecha de adopción del plan de manejo", "Management plan date", "Fecha de adopción del plan de manejo", "Management plan adoption date", NA, FALSE, 18,
   "Fechas estimadas", "Estimated dates", "Indique cuáles fechas de esta fila son aproximadas o estimadas", "List which dates in this row are approximate or estimated", NA, FALSE, 22,
   "Estado actual", "Current status", "Estado actual de la iniciativa", "Current status of the initiative", "estado", TRUE, 18,
-  "Fase actual", "Current phase", "Última fase alcanzada según la Resolución 1125 de 2015", "Latest phase reached under Resolución 1125 de 2015", "fase", FALSE, 20,
-  "Fecha de última actuación", "Date of last activity", "Fecha de la última actuación documentada", "Date of last documented step", NA, FALSE, 18,
-  "Motivo principal de demora o suspensión", "Main reason for delay or suspension", "Principal motivo de demora, suspensión o archivo (si aplica)", "Main reason for delay, suspension or archiving (if applicable)", "motivo", TRUE, 28,
+  "Fase actual", "Current phase", "Última fase alcanzada según la Resolución 1125 de 2015", "Latest phase reached under Resolución 1125 de 2015", "fase", TRUE, 20,
+  "Fecha de última actuación", "Date of last activity", "Fecha de la última actuación documentada", "Date of last documented step", NA, TRUE, 18,
+  "Motivo principal de demora o suspensión", "Main reason for delay or suspension", "Seleccione una opción o escriba el motivo con sus palabras.", "Select an option or state the reason in your own words.", "motivo", TRUE, 28,
   "Fuente de financiación", "Funding source", "Fuente principal de financiación del proceso", "Main funding source for the process", "financiacion", FALSE, 20,
-  "Nombre del shapefile del polígono propuesto", "Proposed boundary shapefile name", "Nombre del archivo shapefile adjunto con el polígono delimitado en la Fase II (no el declarado)", "File name of attached shapefile with the Phase II proposed boundary (not the declared one)", NA, TRUE, 28,
+  "Nombre del shapefile del polígono propuesto", "Proposed boundary shapefile name", "Nombre del archivo shapefile adjunto con el polígono delimitado en la Fase II (no el declarado). Envíe el borrador más reciente si la delimitación no se ha completado. Si es igual al declarado, escriba 'Igual al declarado'.", "File name of attached shapefile with the Phase II proposed boundary (not the declared one). Send the most recent draft if delimitation wasn't finished. If identical to the declared boundary, write 'Identical to declared'.", NA, TRUE, 28,
   "Nombre del shapefile del polígono declarado", "Declared boundary shapefile name", "Nombre del archivo shapefile adjunto con el polígono declarado (si aplica)", "File name of attached shapefile with the declared boundary (if applicable)", NA, FALSE, 28,
   "Área propuesta (ha)", "Proposed area (ha)", "Área del polígono propuesto en hectáreas", "Proposed area in hectares", NA, FALSE, 14,
   "Área declarada (ha)", "Declared area (ha)", "Área declarada en hectáreas (si aplica)", "Declared area in hectares (if applicable)", NA, FALSE, 14,
@@ -123,10 +123,14 @@ GRUPOS <- tibble::tribble(
 # Dropdown columns of "Datos" (column number -> entry of LISTAS)
 LISTA_ORDEN <- names(LISTAS)
 
+# Dropdown columns that keep their list but also accept typed text ("information" error
+# style: the user gets a notice and may continue, instead of a block)
+LISTA_LIBRE <- 27L
+
 # Row heights (points) of "Diccionario" rows 2 to 35; NA rows keep the default height
 DICC_ALTURAS <- c(
-  28.5, 28.5, 28.5, NA, NA, 71.25, 28.5, 42.75, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5,
-  42.75, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 42.75, NA, 99.75, 42.75, 42.75, 28.5, NA, NA,
+  28.5, 28.5, 28.5, NA, NA, 71.25, 28.5, 42.75, 28.5, 57, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5,
+  42.75, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 28.5, 42.75, NA, 99.75, 42.75, 71.25, 28.5, NA, NA,
   28.5, NA
 )
 
@@ -231,7 +235,10 @@ build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L)
       wb, "Datos", dims = paste0(col, "4:", col, ultima),
       type = "list", value = rango, allow_blank = TRUE,
       show_input_msg = FALSE, show_error_msg = TRUE,
-      error_title = "Valor no válido", error = "Seleccione una opción de la lista."
+      error_style = if (j %in% LISTA_LIBRE) "information" else "stop",
+      # free-text columns reuse their Diccionario description as the notice, so the two always match
+      error_title = if (j %in% LISTA_LIBRE) "Texto libre" else "Valor no válido",
+      error = if (j %in% LISTA_LIBRE) COLUMNAS$desc_es[j] else "Seleccione una opción de la lista."
     )
   }
 
