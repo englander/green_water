@@ -18,7 +18,8 @@ args <- commandArgs(trailingOnly = TRUE)
 # Pattern for the entity name when the acronym is not in it (SECOP names are upper case, usually without accents)
 entity_like <- c("CAR Cundinamarca" = "CORPORACION AUTONOMA REGIONAL DE CUNDINAMARCA",
                  "CSB" = "SUR DE BOLIVAR", "CORPOBOYACÁ" = "CORPOBOYACA", "CORPONARIÑO" = "CORPONARI",
-                 "CODECHOCÓ" = "CODECHOCO", "CORPOURABÁ" = "CORPOURABA")
+                 "CODECHOCÓ" = "CODECHOCO", "CORPOURABÁ" = "CORPOURABA",
+                 "CORPORINOQUIA" = "REGIONAL DE LA ORINOQUIA", "CAS" = "CORPORACION AUTONOMA REGIONAL DE SANTANDER", "CRC" = "CORPORACION AUTONOMA REGIONAL DEL CAUCA")
 terms <- c("declaratoria", "aprestamiento", "area protegida", "areas protegidas", "manejo integrado",
            "parque natural regional", "reserva forestal protectora")
 
