@@ -36,7 +36,7 @@ file_stem <- function(url) {
 
 # Plain text of an HTML file: drop scripts/styles, keep visible text
 html_to_text <- function(path) {
-  doc <- read_html(path)
+  doc <- tryCatch(read_html(path), error = \(e) read_html(path, encoding = "latin1"))   # some Colombian sites serve latin1
   xml2::xml_remove(html_elements(doc, "script, style, noscript"))
   html_text2(doc)
 }
@@ -79,8 +79,8 @@ new_log <- pmap(todo |> select(authority_acronym, url, why), fetch_one) |> list_
 if (nrow(new_log)) {
   # Replace earlier failed attempts for the same URL; keep the rest of the log
   log_all <- bind_rows(filter(old_log %||% tibble(original_url = character()),!original_url %in% new_log$original_url), new_log)
-  write_csv(log_all, log_path)
+  write_excel_csv(log_all, log_path, na = "")
   needs_ocr <- filter(log_all, note == "no text layer: needs OCR") |> select(authority_acronym, original_url, saved_file)
-  write_csv(needs_ocr, ocr_path)
+  write_excel_csv(needs_ocr, ocr_path, na = "")
   print(new_log |> select(authority_acronym, http_status, n_chars, note, original_url), n = Inf, width = 200)
 }

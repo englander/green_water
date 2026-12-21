@@ -21,13 +21,14 @@ in_runap <- runap |> count(authority = organizaci, name = "n_runap_all")
 acr <- read_csv("data/manual/stage4f_authority_acronyms.csv", show_col_types = FALSE) |>
   rename(authority = 1)
 
+# Authorities with no RUNAP area and no workbook row (CSB, urban authorities) come only from the acronym file
 authorities <- full_join(in_workbook, in_runap, by = "authority") |>
-  left_join(acr, by = "authority") |>
+  full_join(acr, by = "authority") |>
   mutate(across(starts_with("n_"), \(x) replace_na(x, 0L))) |>
   arrange(desc(n_workbook_rows))
 
 if (any(is.na(authorities$acronym))) {
   cat("WARNING: no acronym for:\n"); print(filter(authorities, is.na(acronym))$authority)
 }
-write_csv(authorities, file.path(dir_int, "stage4f_authorities.csv"))
-print(authorities |> select(acronym, n_workbook_rows, n_runap_all), n = Inf)
+write_excel_csv(authorities, file.path(dir_int, "stage4f_authorities.csv"), na = "")
+print(as.data.frame(authorities[c("acronym", "n_workbook_rows", "n_runap_all")]))

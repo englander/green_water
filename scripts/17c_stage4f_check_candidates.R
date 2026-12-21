@@ -11,6 +11,8 @@
 # stop words); score = max(Jaro-Winkler similarity, Jaccard overlap of words). A match in the SAME
 # authority gets +0.05 so it wins ties. Score >= MATCH_MIN marks status "posible coincidencia".
 #
+# Evidence tiers (A/B/C), earliest/latest evidence dates and status rules: see data/manual/stage4f_instructions.txt.
+#
 # Run from the project root:  Rscript scripts/17c_stage4f_check_candidates.R
 
 source("scripts/helpers.R")
@@ -83,12 +85,15 @@ checked <- found |>
          workbook_match_row   = map_chr(m_wb, "id"),
          workbook_match_name  = map_chr(m_wb, "label"),
          workbook_match_score = map_dbl(m_wb, "score"),
-         is_match = pmax(runap_match_score, workbook_match_score) >= MATCH_MIN)
+         wb_same_auth = map_lgl(m_wb, "same_authority"),
+         # a match counts if the same authority holds it, or the names are (nearly) identical in another authority
+         is_match = (runap_match_score >= MATCH_MIN & (runap_same_auth | runap_match_score >= 0.97)) |
+                    (workbook_match_score >= MATCH_MIN & (wb_same_auth | workbook_match_score >= 0.97)))
 
 # Weak matches (0.7-0.85) are not flagged but are shown in notes so the reviewer can judge
 checked <- checked |>
   mutate(status_guess = if_else(is_match, "posible coincidencia", status_guess),
-         example_suitable = if_else(status_guess == "en proceso" & !is_match, "yes", "no"),
+         example_suitable = if_else(evidence_tier == "A" & !is_match & status_guess %in% c("en proceso", "detenido o archivado", "posiblemente estancado"), "yes", "no"),
          notes = paste0(notes,
                         if_else(runap_match_score >= 0.7 & !runap_same_auth, paste0(" [Mejor coincidencia RUNAP de otra autoridad: ", runap_match_name, " (", runap_detail, ").]"), ""),
                         if_else(runap_match_score >= 0.7 & runap_same_auth, paste0(" [RUNAP: ", runap_detail, ".]"), ""),
@@ -101,7 +106,7 @@ print(checked |> select(candidate_id, area_name_in_source, runap_match_name, run
 # ---- Append to the review file (never touch existing rows) ----------------------------------------------
 cols <- c("candidate_id", "authority", "area_name_in_source", "other_names", "departments", "municipalities",
           "proposed_category", "process_type", "phase_stated", "phase_stated_date", "status_guess",
-          "evidence_passage", "source_url", "source_type", "source_date", "access_date", "saved_file",
+          "evidence_tier", "earliest_evidence_date", "latest_evidence_date", "evidence_passage", "source_url", "source_type", "source_date", "access_date", "saved_file",
           "runap_match_id", "runap_match_name", "runap_match_score", "workbook_match_row", "workbook_match_score",
           "example_suitable", "notes", "approve", "corrected_name")
 review_path <- "data/manual/stage4f_candidates.csv"
@@ -109,7 +114,13 @@ old <- if (file.exists(review_path)) read_csv(review_path, show_col_types = FALS
 new <- checked |> mutate(approve = NA_character_, corrected_name = NA_character_,
                          across(c(runap_match_score, workbook_match_score), as.character)) |>
   select(all_of(cols)) |> filter(!candidate_id %in% old$candidate_id)
-out <- bind_rows(old, new)
+# Backfill the three evidence columns of earlier rows only where empty (the reviewer's entries are never touched)
+for (col in c("evidence_tier", "earliest_evidence_date", "latest_evidence_date")) {
+  if (!col %in% names(old)) old[[col]] <- NA_character_
+  fill <- found[[col]][match(old$candidate_id, found$candidate_id)]
+  old[[col]] <- coalesce(old[[col]], fill)
+}
+out <- bind_rows(old, new) |> select(all_of(cols))
 # write_excel_csv adds a BOM so Excel reads the accents correctly
 write_excel_csv(out, review_path, na = "")
 cat("\nAppended", nrow(new), "candidates;", nrow(out), "rows in", review_path, "\n")
