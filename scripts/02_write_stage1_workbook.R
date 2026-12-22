@@ -135,9 +135,13 @@ write_runs(wb, "Fuentes", 4, 2:(n_f + 1), fills$source)
 write_runs(wb, "Fuentes", 5, 2:(n_f + 1), fills$accessed)
 write_runs(wb, "Fuentes", 6, 2:(n_f + 1), fills$note)
 
-# Humboldt statements about cells left blank (stage4_blank_notes.csv): Fuentes rows with an empty value, after the filled cells
+# Humboldt statements about cells left blank (stage4_blank_notes.csv): formerly Fuentes rows with an empty value (now off, see below)
+# Decision 22/12/2026: these notes are NOT written to the workbook. The authorities who receive it do not need
+# to know that Humboldt did not review an area (or other internal reasons); a blank cell already tells them
+# to fill it in. The notes stay in stage4_blank_notes.csv as an internal record only.
+WRITE_BLANK_NOTES <- FALSE
 blank_file <- file.path(dir_int, "stage4_blank_notes.csv")
-if (file.exists(blank_file)) {
+if (WRITE_BLANK_NOTES && file.exists(blank_file)) {
   bn <- read_csv(blank_file, col_types = cols(.default = col_character()))
   r2 <- n_f + 1 + seq_len(nrow(bn))
   write_runs(wb, "Fuentes", 1, r2, bn$row_id)

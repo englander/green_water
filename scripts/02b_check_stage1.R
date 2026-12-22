@@ -32,7 +32,9 @@ datos_long <- datos |>
   mutate(datos_row = row_number() + 3L) |>
   pivot_longer(-datos_row, names_to = "col", values_to = "cell", values_transform = as.character) |>
   filter(!is.na(cell)) |> mutate(col = as.integer(col))
-fu <- tibble(row_id = fuentes[[1]], col = as.integer(fuentes[[2]]), value = as.character(fuentes[[3]]))
+# Fuentes also holds Humboldt "left blank" note rows whose column is a range such as "15-17" (Stage 4E);
+# those have no single column number, so as.integer() gives NA for them on purpose
+fu <- tibble(row_id = fuentes[[1]], col = suppressWarnings(as.integer(fuentes[[2]])), value = as.character(fuentes[[3]]))
 fills <- read_csv(file.path(dir_int, "stage1_fills.csv"), col_types = cols(.default = col_character())) |>
   transmute(datos_row = as.integer(datos_row), col = as.integer(col), value)
 cmp <- inner_join(datos_long, fills, by = c("datos_row", "col"))
