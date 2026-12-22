@@ -20,7 +20,8 @@ entity_like <- c("CAR Cundinamarca" = "CORPORACION AUTONOMA REGIONAL DE CUNDINAM
                  "CSB" = "SUR DE BOLIVAR", "CORPOBOYACÁ" = "CORPOBOYACA", "CORPONARIÑO" = "CORPONARI",
                  "CODECHOCÓ" = "CODECHOCO", "CORPOURABÁ" = "CORPOURABA",
                  "CORPORINOQUIA" = "REGIONAL DE LA ORINOQUIA", "CAS" = "CORPORACION AUTONOMA REGIONAL DE SANTANDER", "CRC" = "CORPORACION AUTONOMA REGIONAL DEL CAUCA",
-                 "CDMB" = "MESETA DE BUCARAMANGA", "CORPOGUAJIRA" = "CORPORACION AUTONOMA REGIONAL DE LA GUAJIRA")
+                 "CDMB" = "MESETA DE BUCARAMANGA", "CORPOGUAJIRA" = "CORPORACION AUTONOMA REGIONAL DE LA GUAJIRA",
+                 "CARDER" = "CARDER|REGIONAL DE RISARALDA", "CRQ" = "CRQ|REGIONAL DEL QUIND", "CORNARE" = "CORNARE|NEGRO Y NARE")   # "|" = OR (SECOP I names carry the acronym, SECOP II the full name)
 terms <- c("declaratoria", "aprestamiento", "area protegida", "areas protegidas", "manejo integrado",
            "parque natural regional", "reserva forestal protectora")
 
@@ -36,7 +37,7 @@ old_log <- if (file.exists(log_path)) read_csv(log_path, show_col_types = FALSE,
 run_one <- function(acronym, id, entity) {
   pat <- if (acronym %in% names(entity_like)) entity_like[[acronym]] else acronym
   one_term <- function(term) {
-    where <- paste0(entity, " like '%", str_to_upper(pat), "%'")
+    where <- paste0("(", paste0(entity, " like '%", str_to_upper(str_split_1(pat, "\\|")), "%'", collapse = " OR "), ")")
     wait <- 1 - (as.numeric(Sys.time()) - .request_clock$last); if (wait > 0) Sys.sleep(wait)
     req <- request(paste0("https://www.datos.gov.co/resource/", id, ".json")) |>
       req_url_query(`$where` = where, `$q` = term, `$limit` = 5000) |> req_user_agent(USER_AGENT) |> req_timeout(60)
