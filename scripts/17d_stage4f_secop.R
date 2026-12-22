@@ -18,12 +18,17 @@ args <- commandArgs(trailingOnly = TRUE)
 # Pattern for the entity name when the acronym is not in it (SECOP names are upper case, usually without accents)
 entity_like <- c("CAR Cundinamarca" = "CORPORACION AUTONOMA REGIONAL DE CUNDINAMARCA",
                  "CSB" = "SUR DE BOLIVAR", "CORPOBOYACÁ" = "CORPOBOYACA", "CORPONARIÑO" = "CORPONARI",
-                 "CODECHOCÓ" = "CODECHOCO", "CORPOURABÁ" = "CORPOURABA",
+                 "CODECHOCÓ" = "CODECHOCO", "CORPOURABÁ" = "CORPOURABA|DESARROLLO SOSTENIBLE DE URAB|DESARROLLO SOSTENIBLE DEL URAB",
                  "CORPORINOQUIA" = "REGIONAL DE LA ORINOQUIA", "CAS" = "CORPORACION AUTONOMA REGIONAL DE SANTANDER", "CRC" = "CORPORACION AUTONOMA REGIONAL DEL CAUCA",
                  "CDMB" = "MESETA DE BUCARAMANGA", "CORPOGUAJIRA" = "CORPORACION AUTONOMA REGIONAL DE LA GUAJIRA",
                  "CARDER" = "CARDER|REGIONAL DE RISARALDA", "CRQ" = "CRQ|REGIONAL DEL QUIND", "CORNARE" = "CORNARE|NEGRO Y NARE",
                  "CORMACARENA" = "CORMACARENA|MANEJO ESPECIAL LA MACARENA", "CVS" = "VALLES DEL SINU|CVS", "CAM" = "ALTO MAGDALENA",
-                 "CRA" = "REGIONAL DEL ATL", "CARSUCRE" = "CARSUCRE|REGIONAL DE SUCRE")   # "|" = OR (SECOP I names carry the acronym, SECOP II the full name)
+                 "CRA" = "REGIONAL DEL ATL", "CARSUCRE" = "CARSUCRE|REGIONAL DE SUCRE",
+                 "CORPOCESAR" = "CORPOCESAR|REGIONAL DEL CESAR", "CDA" = "NORTE Y ORIENTE|CDA", "CARDIQUE" = "CARDIQUE|CANAL DEL DIQUE",
+                 "CORPAMAG" = "CORPAMAG|REGIONAL DEL MAGDALENA", "CORPOAMAZONIA" = "CORPOAMAZONIA|SUR DE LA AMAZON",
+                 "CORPOMOJANA" = "CORPOMOJANA|MOJANA", "CORALINA" = "CORALINA|SAN ANDRES, PROVIDENCIA", "AMVA" = "AREA METROPOLITANA DEL VALLE DE ABURRA",
+                 "DAGMA" = "DAGMA|GESTION DEL MEDIO AMBIENTE", "EPA Cartagena" = "EPA CARTAGENA|PUBLICO AMBIENTAL DE CARTAGENA|PUBLICO AMBIENTAL CARTAGENA|EPA-CARTAGENA",
+                 "SDA" = "SECRETARIA DISTRITAL DE AMBIENTE", "Barranquilla Verde" = "BARRANQUILLA VERDE")   # "|" = OR (SECOP I names carry the acronym, SECOP II the full name)
 terms <- c("declaratoria", "aprestamiento", "area protegida", "areas protegidas", "manejo integrado",
            "parque natural regional", "reserva forestal protectora")
 

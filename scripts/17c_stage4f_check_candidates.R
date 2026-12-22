@@ -101,6 +101,12 @@ if (file.exists(ov_path)) {
     select(-reason)
 }
 
+# Optional column force_match in stage4f_candidates_found.csv: text that names an existing workbook/RUNAP row the fuzzy score missed
+# (e.g. the candidate name carries extra words); the candidate is then flagged "posible coincidencia" and the text is added to notes.
+if ("force_match" %in% names(checked))
+  checked <- checked |> mutate(notes = if_else(!is.na(force_match), paste0(notes, " [Coincidencia marcada a mano: ", force_match, "]"), notes),
+                               is_match = is_match | !is.na(force_match))
+
 # Weak matches (0.7-0.85) are not flagged but are shown in notes so the reviewer can judge
 checked <- checked |>
   mutate(status_guess = if_else(is_match, "posible coincidencia", status_guess),
@@ -109,6 +115,10 @@ checked <- checked |>
                         if_else(runap_match_score >= 0.7 & !runap_same_auth, paste0(" [Mejor coincidencia RUNAP de otra autoridad: ", runap_match_name, " (", runap_detail, ").]"), ""),
                         if_else(runap_match_score >= 0.7 & runap_same_auth, paste0(" [RUNAP: ", runap_detail, ".]"), ""),
                         if_else(workbook_match_score >= 0.7, paste0(" [Libro: fila ", workbook_match_row, " '", workbook_match_name, "'.]"), "")))
+# Optional column example_override ("no") in stage4f_candidates_found.csv: set by hand when scope doubts (e.g. a mostly marine
+# area) make the candidate unsuitable as the example sentence, whatever the automatic rule says.
+if ("example_override" %in% names(checked))
+  checked <- checked |> mutate(example_suitable = coalesce(example_override, example_suitable))
 
 cat("\nBest matches:\n")
 print(checked |> select(candidate_id, area_name_in_source, runap_match_name, runap_match_score, runap_same_auth,
