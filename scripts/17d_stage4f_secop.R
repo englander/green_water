@@ -21,7 +21,9 @@ entity_like <- c("CAR Cundinamarca" = "CORPORACION AUTONOMA REGIONAL DE CUNDINAM
                  "CODECHOCÓ" = "CODECHOCO", "CORPOURABÁ" = "CORPOURABA",
                  "CORPORINOQUIA" = "REGIONAL DE LA ORINOQUIA", "CAS" = "CORPORACION AUTONOMA REGIONAL DE SANTANDER", "CRC" = "CORPORACION AUTONOMA REGIONAL DEL CAUCA",
                  "CDMB" = "MESETA DE BUCARAMANGA", "CORPOGUAJIRA" = "CORPORACION AUTONOMA REGIONAL DE LA GUAJIRA",
-                 "CARDER" = "CARDER|REGIONAL DE RISARALDA", "CRQ" = "CRQ|REGIONAL DEL QUIND", "CORNARE" = "CORNARE|NEGRO Y NARE")   # "|" = OR (SECOP I names carry the acronym, SECOP II the full name)
+                 "CARDER" = "CARDER|REGIONAL DE RISARALDA", "CRQ" = "CRQ|REGIONAL DEL QUIND", "CORNARE" = "CORNARE|NEGRO Y NARE",
+                 "CORMACARENA" = "CORMACARENA|MANEJO ESPECIAL LA MACARENA", "CVS" = "VALLES DEL SINU|CVS", "CAM" = "ALTO MAGDALENA",
+                 "CRA" = "REGIONAL DEL ATL", "CARSUCRE" = "CARSUCRE|REGIONAL DE SUCRE")   # "|" = OR (SECOP I names carry the acronym, SECOP II the full name)
 terms <- c("declaratoria", "aprestamiento", "area protegida", "areas protegidas", "manejo integrado",
            "parque natural regional", "reserva forestal protectora")
 
@@ -40,7 +42,7 @@ run_one <- function(acronym, id, entity) {
     where <- paste0("(", paste0(entity, " like '%", str_to_upper(str_split_1(pat, "\\|")), "%'", collapse = " OR "), ")")
     wait <- 1 - (as.numeric(Sys.time()) - .request_clock$last); if (wait > 0) Sys.sleep(wait)
     req <- request(paste0("https://www.datos.gov.co/resource/", id, ".json")) |>
-      req_url_query(`$where` = where, `$q` = term, `$limit` = 5000) |> req_user_agent(USER_AGENT) |> req_timeout(60)
+      req_url_query(`$where` = where, `$q` = term, `$limit` = 5000) |> req_user_agent(USER_AGENT) |> req_timeout(90) |> req_retry(max_tries = 3, backoff = \(i) 3 * i)
     resp <- tryCatch(req_perform(req), error = \(e) NULL)
     .request_clock$last <- as.numeric(Sys.time())
     rows <- if (is.null(resp)) NULL else resp_body_json(resp, simplifyVector = TRUE)
