@@ -63,10 +63,17 @@ fetch_one <- function(authority_acronym, url, why) {
   if (resp_status(resp) != 200) { out$note <- "HTTP error; not saved"; unlink(tmp); return(out) }
 
   is_pdf <- grepl("pdf", out$content_type %||% "", ignore.case = TRUE) || grepl("\\.pdf($|\\?)", url, ignore.case = TRUE)
-  ext <- if (is_pdf) ".pdf" else ".html"
+  is_docx <- grepl("wordprocessingml", out$content_type %||% "", ignore.case = TRUE) || grepl("\\.docx($|\\?)", url, ignore.case = TRUE)
+  ext <- if (is_pdf) ".pdf" else if (is_docx) ".docx" else ".html"
   saved <- file.path(dir, paste0(stem, ext))
   file.rename(tmp, saved)
-  text <- tryCatch(if (is_pdf) paste(pdf_text(saved), collapse = "\n\f\n") else html_to_text(saved),
+  # PDF text is read in a separate R process with a 150 s limit (a few graphic-heavy PDFs hang pdftools)
+  pdf_txt <- \(f) callr::r(\(f) paste(pdftools::pdf_text(f), collapse = "\n\f\n"), args = list(f), timeout = 150)
+  # .docx = zip file: the text is the paragraphs (w:p) of word/document.xml, read with xml2 (no extra package)
+  docx_txt <- \(f) { d <- tempfile(); on.exit(unlink(d, recursive = TRUE)); utils::unzip(f, files = "word/document.xml", exdir = d)
+    doc <- xml2::read_xml(file.path(d, "word", "document.xml")); ns <- xml2::xml_ns(doc)
+    paste(vapply(xml2::xml_find_all(doc, "//w:p", ns), xml2::xml_text, ""), collapse = "\n") }
+  text <- tryCatch(if (is_pdf) pdf_txt(saved) else if (is_docx) docx_txt(saved) else html_to_text(saved),
                    error = \(e) { out$note <<- paste("text extraction failed:", conditionMessage(e)); "" })
   txt_file <- paste0(saved, ".txt")
   writeLines(text, txt_file, useBytes = TRUE)

@@ -28,7 +28,8 @@ entity_like <- c("CAR Cundinamarca" = "CORPORACION AUTONOMA REGIONAL DE CUNDINAM
                  "CORPAMAG" = "CORPAMAG|REGIONAL DEL MAGDALENA", "CORPOAMAZONIA" = "CORPOAMAZONIA|SUR DE LA AMAZON",
                  "CORPOMOJANA" = "CORPOMOJANA|MOJANA", "CORALINA" = "CORALINA|SAN ANDRES, PROVIDENCIA", "AMVA" = "AREA METROPOLITANA DEL VALLE DE ABURRA",
                  "DAGMA" = "DAGMA|GESTION DEL MEDIO AMBIENTE", "EPA Cartagena" = "EPA CARTAGENA|PUBLICO AMBIENTAL DE CARTAGENA|PUBLICO AMBIENTAL CARTAGENA|EPA-CARTAGENA",
-                 "SDA" = "SECRETARIA DISTRITAL DE AMBIENTE", "Barranquilla Verde" = "BARRANQUILLA VERDE")   # "|" = OR (SECOP I names carry the acronym, SECOP II the full name)
+                 "SDA" = "SECRETARIA DISTRITAL DE AMBIENTE", "Barranquilla Verde" = "BARRANQUILLA VERDE",
+                 "PNN" = "PARQUES NACIONALES NATURALES|PNN", "MADS" = "MINISTERIO DE AMBIENTE")   # "|" = OR (SECOP I names carry the acronym, SECOP II the full name)
 terms <- c("declaratoria", "aprestamiento", "area protegida", "areas protegidas", "manejo integrado",
            "parque natural regional", "reserva forestal protectora")
 
