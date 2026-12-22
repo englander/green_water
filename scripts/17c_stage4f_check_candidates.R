@@ -90,6 +90,17 @@ checked <- found |>
          is_match = (runap_match_score >= MATCH_MIN & (runap_same_auth | runap_match_score >= 0.97)) |
                     (workbook_match_score >= MATCH_MIN & (wb_same_auth | workbook_match_score >= 0.97)))
 
+# False positives found by hand (e.g. a one-word name that stems to the same word as an unrelated RNSC of another
+# authority) are listed in data/intermediate/stage4f_match_overrides.csv (candidate_id, reason); they are not flagged.
+ov_path <- file.path(dir_int, "stage4f_match_overrides.csv")
+if (file.exists(ov_path)) {
+  ov <- read_csv(ov_path, show_col_types = FALSE, col_types = cols(.default = col_character()))
+  checked <- checked |> left_join(ov, by = "candidate_id") |>
+    mutate(is_match = if_else(!is.na(reason), FALSE, is_match),
+           notes = if_else(!is.na(reason), paste0(notes, " [Coincidencia descartada a mano: ", reason, "]"), notes)) |>
+    select(-reason)
+}
+
 # Weak matches (0.7-0.85) are not flagged but are shown in notes so the reviewer can judge
 checked <- checked |>
   mutate(status_guess = if_else(is_match, "posible coincidencia", status_guess),
