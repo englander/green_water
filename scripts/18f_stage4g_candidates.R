@@ -20,6 +20,13 @@ library(openxlsx2)
 library(stringdist)
 MATCH_MIN <- 0.85
 
+# This script rewrites the two review files with blank approve columns: stop if they already hold review decisions
+for (f in file.path("data/manual", c("stage4g_candidates.csv", "stage4g_fill_candidates.csv"))) {
+  if (file.exists(f) && any(!is.na(read_csv(f, show_col_types = FALSE, col_types = cols(.default = col_character()))$approve))) {
+    stop(f, " already has approve values; move it aside before rebuilding the review files.")
+  }
+}
+
 pol <- read_csv(file.path(dir_int, "stage4g_polygons.csv"), show_col_types = FALSE, col_types = cols(.default = col_character()))
 mas <- read_csv(file.path(dir_int, "stage4g_polygon_master.csv"), show_col_types = FALSE, col_types = cols(.default = col_character()))
 mat <- read_csv(file.path(dir_int, "stage4g_matches.csv"), show_col_types = FALSE, col_types = cols(.default = col_character())) |>

@@ -1,6 +1,6 @@
 # 22_split_by_authority.R -----------------------------------------------------------------
-# Stage 5. One request file per authority (PNN, MADS, each CAR and the urban authorities of
-# data/intermediate/stage4f_authorities.csv): output/requests/Solicitud_<ACRONYM>.xlsx. Each file holds only the rows of
+# Stage 5. One request file per authority (PNN, MADS and each CAR of data/intermediate/stage4f_authorities.csv; the
+# urban authorities are left out, see URBAN_ACRONYMS): output/requests/Solicitud_<ACRONYM>.xlsx. Each file holds only the rows of
 # that authority (column 3 of the master) plus the 10 blank rows, built exactly like the master by make_request_workbook().
 # An authority with no row in the master gets a file with only the blank rows.
 #
@@ -29,7 +29,8 @@ examples <- load_examples()
 todo <- auth |> left_join(acro |> select(authority, acronym), by = "authority")
 only <- commandArgs(trailingOnly = TRUE)
 if (length(only)) todo <- filter(todo, acronym.y %in% only | acronym.x %in% only)
-todo <- mutate(todo, acronym = coalesce(acronym.y, acronym.x))
+todo <- mutate(todo, acronym = coalesce(acronym.y, acronym.x)) |>
+  filter(!acronym %in% URBAN_ACRONYMS)      # no request to the urban authorities (inside city limits, outside the scope)
 
 # The request sentence for the cover text (also in "Alcance" of the workbook)
 PEDIDO <- "Solicitamos que incluyan una fila por cada área para la cual la autoridad inició un proceso de declaratoria, en cualquier fase, aunque el acto de declaratoria nunca se haya expedido o aún no se haya expedido."

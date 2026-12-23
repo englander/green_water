@@ -39,12 +39,14 @@ row_meta <- function(fills) {
     mutate(guess = is.na(runap_code) & is.na(estado))
 }
 
-# Row order of a request file: guess rows first, then N_BLANK blank rows (NA), then the other rows with the
+# Row order of a request file: guess rows first (Stage 4G zone rows, ID "ZPD-...", below the other guess rows of the
+# same authority, so just above the blank rows), then N_BLANK blank rows (NA), then the other rows with the
 # fewest filled cells first. Ties: authority order of stage4f_authorities.csv, then the row ID (natural order).
 # Returns a vector of row IDs, with NA for a blank row.
 order_rows <- function(meta, auth_rank) {
-  meta <- meta |> mutate(rank = unname(auth_rank[authority]), key = str_order(row_id, numeric = TRUE))
-  guess <- meta |> filter(guess)  |> arrange(rank, key)
+  meta <- meta |> mutate(rank = unname(auth_rank[authority]), key = str_order(row_id, numeric = TRUE),
+                         zone = str_starts(row_id, "ZPD-"))
+  guess <- meta |> filter(guess)  |> arrange(rank, zone, key)
   rest  <- meta |> filter(!guess) |> arrange(n_filled, rank, key)
   c(guess$row_id, rep(NA_character_, N_BLANK), rest$row_id)
 }
@@ -69,6 +71,21 @@ FUENTE <- c(
 )
 FALLBACK_EXAMPLE <- "WEB-CAS-01"     # authorities without an example of their own (first preferred choice: never declared, stopped)
 
+# Urban environmental authorities: rows stay in the master, no request file (user decision of 23/12/2026)
+URBAN_ACRONYMS <- c("AMVA", "DAGMA", "EPA Cartagena", "SDA", "Barranquilla Verde")
+
+# PNN has its own example, worded and confirmed by the user (23/12/2026); not checked by the scripts
+PNN_EXAMPLE <- tibble(
+  candidate_id = "PNN-03", authority = "Parques Nacionales Naturales de Colombia",
+  area_name = "Selvas Transicionales de Cumaribo",
+  source_url = "https://www.parquesnacionales.gov.co/wp-content/uploads/2026/04/INFORME-DE-GESTION-_RENDICION-DE-CUENTAS-2025-2026_PARA-CONSULTA.pdf",
+  saved_file = "data/raw/stage4f/pnn/www_parquesnacionales_gov_co_wp_content_uploads_2026_04_informe_de_ges_235f6472.pdf",
+  access_date = "22/12/2026", evidence_passage = NA_character_,
+  parrafo = paste0("No conocemos los nombres de las áreas cuyo proceso de declaratoria no terminó. Por ejemplo, según el informe de ",
+                   "gestión de Parques Nacionales Naturales de Colombia publicado en abril de 2026, Parques Nacionales Naturales de ",
+                   "Colombia inició un proceso para declarar las «Selvas Transicionales de Cumaribo», que no aparecen como declaradas ",
+                   "en el RUNAP. Nos interesan todas las áreas de este tipo, aunque no estén en la hoja \"Datos\"."))
+
 load_examples <- function() {
   ex <- read_csv(file.path(dir_int, "stage4f_example_candidates.csv"), col_types = cols(.default = col_character())) |>
     filter(pick == "yes")
@@ -91,8 +108,10 @@ load_examples <- function() {
                             estado_txt, ". Nos interesan todas las áreas de este tipo, aunque no estén en la hoja \"Datos\"."))
 }
 
-# The example for an authority: its own if it has one, otherwise the fallback (a different authority)
+# The example for an authority: PNN's own text, otherwise the authority's own if it has one, otherwise the
+# fallback (a different authority)
 pick_example <- function(examples, authority) {
+  if (authority == PNN_EXAMPLE$authority) return(PNN_EXAMPLE)
   own <- filter(examples, authority == !!authority)
   if (nrow(own)) own[1, ] else filter(examples, candidate_id == FALLBACK_EXAMPLE)
 }
@@ -194,8 +213,9 @@ make_request_workbook <- function(ids, fills, instr, example, spare = 0L) {
   ex_row <- tibble(row_id = example$candidate_id, col = "Instrucciones (ejemplo)", value = example$area_name,
                    source = paste0(example$source_url, " | saved copy: ", example$saved_file),
                    accessed = example$access_date,
-                   note = paste0("Example used in the 'Instrucciones' paragraph that starts 'No conocemos los nombres'. Passage: \"",
-                                 example$evidence_passage, "\""),
+                   note = paste0("Example used in the 'Instrucciones' paragraph that starts 'No conocemos los nombres'. ",
+                                 if (is.na(example$evidence_passage)) "Wording confirmed by the user (23/12/2026)."
+                                 else paste0("Passage: \"", example$evidence_passage, "\"")),
                    fila = NA_integer_)
   fu <- f |> transmute(row_id, col = as.character(col), value, source, accessed, note, fila = datos_row) |>
     bind_rows(ex_row)

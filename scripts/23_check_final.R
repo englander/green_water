@@ -147,8 +147,17 @@ check_file <- function(path, kind, authority = NA_character_, master = NULL) {
     ok(title == TITLE_OLD && !any(str_detect(ins_all, "Academia Colombiana")), "CAR title (or a PNN line in a non-PNN file)")
   }
   ex_ok <- str_detect(ins_all[ip + 1], "(que no aparece como declarada en el RUNAP|que según nuestra información no ha sido declarada)\\. Nos interesan todas las áreas de este tipo, aunque no estén en la hoja \"Datos\"\\.$")
+  if (kind == "pnn") ex_ok <- identical(ins_all[ip + 1], PNN_EXAMPLE$parrafo)
   ok(isTRUE(ex_ok), "example sentence ending")
   ok(!str_detect(ins_all[ip + 1], "\\[|\\]"), "unfilled bracket in the example")
+
+  # zone geometry is internal: no layer file or geometry file name anywhere in the file
+  all_text <- unlist(map(seq_along(names_), \(i) unlist(lapply(wb_to_df(wb, names_[i], col_names = FALSE), as.character))))
+  ok(!any(str_detect(all_text, "geojson|zonas_proteccion|reservas_temporales\\."), na.rm = TRUE), "a zone layer file is named")
+
+  # Stage 4G (zone) rows sit below the other guess rows of the same authority
+  pos <- fd |> distinct(fila, row_id) |> mutate(au = d[fila - 3L, 3], zone = str_starts(row_id, "ZPD-")) |> filter(fila <= 3L + ng)
+  ok(all(map_lgl(split(pos, pos$au), \(g) !is.unsorted(g$zone[order(g$fila)]))), "a Stage 4G row is above another guess row")
 
   # split vs master ------------------------------------------------------------------------------------------
   keys <- apply(d[data_rows, , drop = FALSE], 1, \(r) paste(norm_val(replace_na(r, "")), collapse = "|"))
@@ -175,11 +184,18 @@ for (f in split_files) {
   results[[acr]] <- r
   cat(sprintf("%-34s %4d rows %5d cells  %s\n", basename(f), r$n_rows, r$n_cells, if (length(r$fails)) paste("FAIL:", toString(r$fails)) else "OK"))
 }
-# every master row must be in exactly one split file, and every authority must have a file
+# every master row of an authority that gets a request must be in exactly one split file; urban authorities get none
+urban <- acro$authority[acro$acronym %in% URBAN_ACRONYMS]
+urban_rows <- m$d[m$data_rows, , drop = FALSE]
+urban_rows <- urban_rows[urban_rows[[3]] %in% urban, , drop = FALSE]
 tot_rows  <- sum(map_int(results[-1], "n_rows")); tot_cells <- sum(map_int(results[-1], "n_cells"))
-cat("\nMaster:", m$n_rows, "rows,", m$n_cells, "cells | split files:", length(split_files), "files,", tot_rows, "rows,", tot_cells, "cells\n")
-stopifnot("split files do not add up to the master" = tot_rows == m$n_rows, tot_cells == m$n_cells,
-          "an authority has no file" = length(split_files) == nrow(acro))
+cat("\nMaster:", m$n_rows, "rows,", m$n_cells, "cells | split files:", length(split_files), "files,", tot_rows, "rows,", tot_cells,
+    "cells | urban rows kept in the master only:", nrow(urban_rows), "\n")
+stopifnot("split files do not add up to the master" = tot_rows == m$n_rows - nrow(urban_rows),
+          tot_cells == m$n_cells - sum(!is.na(urban_rows)),
+          "an authority has no file, or an urban authority has one" = length(split_files) == nrow(acro) - length(URBAN_ACRONYMS),
+          "a cover text of an urban authority exists" = !any(file.exists(file.path(dir_out, "requests", "cover_text",
+                                                  paste0("Texto_carta_", str_to_upper(slugify(URBAN_ACRONYMS)), ".txt")))))
 nfail <- sum(map_int(results, \(r) length(r$fails)))
 if (nfail) stop(nfail, " check(s) failed")
 cat("All checks passed.\n")

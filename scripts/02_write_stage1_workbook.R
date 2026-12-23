@@ -29,8 +29,10 @@ areas <- read_csv(
 areas <- areas |> mutate(datos_row = 3L + row_number())  # data starts on row 4
 
 # Rows added by later stages (candidate or pipeline areas that are not in RUNAP): one file per stage with
-# a row_id column, placed below the RUNAP rows in this order. Stage 3 = PNN pipeline, Stage 4 = Humboldt, Stage 4F = web-search candidates.
-extra_files <- file.path(dir_int, c("stage3_new_rows.csv", "stage4_new_rows.csv", "stage4f_new_rows.csv"))
+# a row_id column, placed below the RUNAP rows in this order. Stage 3 = PNN pipeline, Stage 4 = Humboldt, Stage 4F = web-search
+# candidates, Stage 4G = MADS zonas de protección, urban = rows of urban authorities copied to a CAR (18h).
+extra_files <- file.path(dir_int, c("stage3_new_rows.csv", "stage4_new_rows.csv", "stage4f_new_rows.csv",
+                                    "stage4g_new_rows.csv", "urban_new_rows.csv"))
 extra_rows  <- map(extra_files[file.exists(extra_files)],
                    \(f) read_csv(f, col_types = cols(.default = col_character())) |> select(row_id)) |>
   list_rbind() |>
@@ -91,13 +93,16 @@ fills <- pmap(fill_spec, \(col, field, source_field, note) {
 # Stage 3 adds the cells of the PNN pipeline rows (07_pnn_pipeline.R).
 # Stage 4 (Humboldt) adds cols 15-17, 33, 34 and the candidate rows (16_write_humboldt_to_prefilled.R).
 # stage1_fills.csv then holds all cells written so far (02b compares the workbook with it).
-for (extra in file.path(dir_int, c("stage2_fills.csv", "stage2_geo_fills.csv", "stage3_fills.csv", "stage4_fills.csv", "stage4f_fills.csv"))) {
+for (extra in file.path(dir_int, c("stage2_fills.csv", "stage2_geo_fills.csv", "stage3_fills.csv", "stage4_fills.csv",
+                                   "stage4f_fills.csv", "stage4g_fills.csv", "urban_fills.csv"))) {
   if (!file.exists(extra)) next
   more <- read_csv(extra, col_types = cols(.default = col_character())) |>
     mutate(col = as.integer(col)) |>
     left_join(row_map, by = "row_id") |>
     select(row_id, datos_row, col, value, source, accessed, note)
   stopifnot(!anyNA(more$datos_row))
+  # later stages fill blank cells only; they never overwrite an earlier value
+  stopifnot("a later stage would overwrite a filled cell" = !nrow(semi_join(more, fills, by = c("row_id", "col"))))
   fills <- bind_rows(fills, more) |> arrange(datos_row, col)
 }
 
