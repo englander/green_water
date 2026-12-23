@@ -2,7 +2,7 @@
 # Stage 1 output: write the RUNAP values into the rebuilt template and add the "Fuentes" sheet.
 #
 # Inputs : data/intermediate/runap_public_areas.csv (from 01_runap_shapefile.R)
-# Output : output/Colombia_PA_data_request_prefilled.xlsx
+# Output : data/intermediate/prefilled_before_stage5.xlsx (34 columns, unsorted; Stage 5 makes the final files)
 #
 # Filled columns of "Datos": 2 name, 3 environmental authority, 6 category, 20 RUNAP code,
 # 21 RUNAP inscription date, 30 declared-boundary shapefile name, 32 declared area (ha).
@@ -13,7 +13,9 @@ source("scripts/helpers.R")
 source("scripts/00_build_template.R")      # defines build_template(); does not run it
 
 TEMPLATE_FILE <- "Colombia_PA_data_request_template.xlsx"
-OUT_FILE      <- file.path(dir_out, "Colombia_PA_data_request_prefilled.xlsx")
+# Stage 5 (21_build_master.R) sorts, shades and trims this workbook and writes the final master to
+# output/Colombia_PA_data_request_prefilled.xlsx; this unsorted 34-column version stays in data/intermediate/.
+OUT_FILE      <- file.path(dir_int, "prefilled_before_stage5.xlsx")
 stopifnot(normalizePath(OUT_FILE, mustWork = FALSE) != normalizePath(TEMPLATE_FILE, mustWork = FALSE))
 
 RUNAP_ZIP_URL <- "https://storage.googleapis.com/pnn_geodatabase/runap/latest.zip"
@@ -37,9 +39,7 @@ stopifnot(!anyDuplicated(c(areas$row_id, extra_rows$row_id)))
 row_map <- bind_rows(select(areas, row_id, datos_row), extra_rows)              # row_id -> row of "Datos"
 
 # ---- 1. Category list: template regional categories + national ones in RUNAP ---------
-national_order <- c("Parque Nacional Natural", "Santuario de Fauna y Flora", "Santuario de Flora",
-                    "Reserva Forestal Protectora Nacional", "Distrito Nacional de Manejo Integrado",
-                    "Vía Parque", "Área Natural Única", "Reserva Natural")
+national_order <- CATEGORIAS_NACIONALES        # defined in 00_build_template.R
 national_in_data <- areas |> filter(nivel == "Nacional") |> pull(categoria) |> unique()
 # every national category in the data must be in the list; the list may hold more (e.g. "Vía Parque",
 # whose only area is excluded as marine) so the dropdown keeps all the national categories of RUNAP

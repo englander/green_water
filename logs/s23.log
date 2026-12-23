@@ -1,0 +1,44 @@
+MASTER                              501 rows  5482 cells  OK
+Solicitud_AMVA.xlsx                   3 rows    31 cells  OK
+Solicitud_BARRANQUILLA_VERDE.xlsx     1 rows     5 cells  OK
+Solicitud_CAM.xlsx                   11 rows   121 cells  OK
+Solicitud_CAR_CUNDINAMARCA.xlsx      34 rows   361 cells  OK
+Solicitud_CARDER.xlsx                18 rows   209 cells  OK
+Solicitud_CARDIQUE.xlsx               2 rows    25 cells  OK
+Solicitud_CARSUCRE.xlsx               4 rows    38 cells  OK
+Solicitud_CAS.xlsx                    6 rows    51 cells  OK
+Solicitud_CDA.xlsx                    5 rows    35 cells  OK
+Solicitud_CDMB.xlsx                  12 rows   136 cells  OK
+Solicitud_CODECHOCO.xlsx              6 rows    64 cells  OK
+Solicitud_CORALINA.xlsx               1 rows     9 cells  OK
+Solicitud_CORANTIOQUIA.xlsx          30 rows   301 cells  OK
+Solicitud_CORMACARENA.xlsx           13 rows   163 cells  OK
+Solicitud_CORNARE.xlsx               20 rows   272 cells  OK
+Solicitud_CORPAMAG.xlsx               3 rows    29 cells  OK
+Solicitud_CORPOAMAZONIA.xlsx          6 rows    42 cells  OK
+Solicitud_CORPOBOYACA.xlsx            9 rows   115 cells  OK
+Solicitud_CORPOCALDAS.xlsx           21 rows   249 cells  OK
+Solicitud_CORPOCESAR.xlsx             4 rows    37 cells  OK
+Solicitud_CORPOCHIVOR.xlsx            8 rows   126 cells  OK
+Solicitud_CORPOGUAJIRA.xlsx          12 rows   155 cells  OK
+Solicitud_CORPOGUAVIO.xlsx           26 rows   297 cells  OK
+Solicitud_CORPOMOJANA.xlsx            2 rows    21 cells  OK
+Solicitud_CORPONARINO.xlsx            6 rows    82 cells  OK
+Solicitud_CORPONOR.xlsx              10 rows   120 cells  OK
+Solicitud_CORPORINOQUIA.xlsx          9 rows    98 cells  OK
+Solicitud_CORPOURABA.xlsx             5 rows    61 cells  OK
+Solicitud_CORTOLIMA.xlsx             37 rows   363 cells  OK
+Solicitud_CRA.xlsx                    6 rows    90 cells  OK
+Solicitud_CRC.xlsx                    8 rows   103 cells  OK
+Solicitud_CRQ.xlsx                    4 rows    44 cells  OK
+Solicitud_CSB.xlsx                    0 rows     0 cells  OK
+Solicitud_CVC.xlsx                   29 rows   328 cells  OK
+Solicitud_CVS.xlsx                   12 rows   161 cells  OK
+Solicitud_DAGMA.xlsx                  1 rows     5 cells  OK
+Solicitud_EPA_CARTAGENA.xlsx          0 rows     0 cells  OK
+Solicitud_MADS.xlsx                  58 rows   573 cells  OK
+Solicitud_PNN.xlsx                   59 rows   562 cells  OK
+Solicitud_SDA.xlsx                    0 rows     0 cells  OK
+
+Master: 501 rows, 5482 cells | split files: 40 files, 501 rows, 5482 cells
+All checks passed.

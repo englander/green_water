@@ -69,16 +69,26 @@ run_one <- function(acronym, id, entity) {
   map(res, "log") |> list_rbind()
 }
 
-new_log <- pmap(expand_grid(acronym = args, datasets), \(acronym, id, entity) run_one(acronym, id, entity)) |> list_rbind()
+# With no acronym on the command line the queries are skipped and only the union of hits below is rebuilt
+new_log <- if (length(args)) pmap(expand_grid(acronym = args, datasets), \(acronym, id, entity) run_one(acronym, id, entity)) |> list_rbind() else NULL
+if (length(args)) {
 key <- \(d) paste(d$authority_acronym, d$dataset, d$term)
 all_log <- bind_rows(filter(old_log %||% new_log[0, ] |> mutate(across(everything(), as.character)), !key(old_log) %in% key(new_log)),
                      mutate(new_log, across(everything(), as.character)))
 write_excel_csv(all_log, log_path)
 print(new_log |> select(authority_acronym, dataset, term, status, n_rows), n = Inf)
+}
 
 # ---- Union of hits (harmonised columns) ---------------------------------------------------------------
+# SECOP returns some Windows-1252 punctuation as raw control characters (U+0085 .. U+0097: curly quotes, dashes, bullet).
+# Map them to the intended characters so no corrupted text reaches the CSV (Stage 5 encoding scan).
+fix_c1 <- function(x) {
+  from <- c("\u0085", "\u0091", "\u0092", "\u0093", "\u0094", "\u0095", "\u0096", "\u0097")
+  to   <- c("\u2026", "\u2018", "\u2019", "\u201c", "\u201d", "\u2022", "\u2013", "\u2014")
+  stringi::stri_replace_all_fixed(x, from, to, vectorize_all = FALSE)
+}
 read_hits <- function(f) {
-  x <- read_csv(f, show_col_types = FALSE, col_types = cols(.default = col_character()))
+  x <- read_csv(f, show_col_types = FALSE, col_types = cols(.default = col_character())) |> mutate(across(everything(), fix_c1))
   nm <- function(...) { c <- intersect(c(...), names(x)); if (length(c)) x[[c[1]]] else NA_character_ }
   tibble(source_file = f, entity = nm("nombre_entidad", "entidad"),
          description = nm("descripcion_del_proceso", "descripci_n_del_procedimiento", "detalle_del_objeto_a_contratar"),

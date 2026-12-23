@@ -1,21 +1,154 @@
-# Colombia PA data request: prefilled workbook (work in progress)
+# Colombia PA data request: prefilled workbook and request files
 
-`Colombia_PA_data_request_prefilled.xlsx` is rebuilt by `scripts/02_write_stage1_workbook.R` from the numbered scripts. Never edit it by hand. The full README (sources, access dates, counts by column) is written in Stage 5. This note covers Stage 4 (Humboldt conceptos previos), written 14/12/2026.
+Written by `scripts/24_write_readme.R` on 22/12/2026. Never edit the workbooks by hand: every file is rebuilt from the scripts.
 
-## Stage 4: Humboldt conceptos previos, Stages A-E
-Humboldt replied on 07/12/2026 with a table (199 rows) and 143 PDFs (in `data/raw/humboldt/`).
+## What is in `output/`
+- `Colombia_PA_data_request_prefilled.xlsx`: the master file (all rows of all authorities).
+- `requests/Solicitud_<ACRONYM>.xlsx`: one file per authority (40 files: PNN, MADS, each CAR and the urban environmental authorities listed in `data/intermediate/stage4f_authorities.csv`). Each has only the rows of that authority plus 10 blank rows; an authority with no row in the master gets a file with blank rows only.
+- `requests/cover_text/Texto_carta_<ACRONYM>.txt`: the request sentence, the priority paragraph and the example paragraph, with the same wording as the sheet "Instrucciones", for the cover text of each derecho de petición. The letters themselves are not in this project.
+- `shapefiles/declared/`: one declared-boundary shapefile per RUNAP area (the name is in column 29 of "Datos").
+- `Humboldt_conceptos_request.xlsx`: the request already sent to Humboldt (Stage 4, written outside the R pipeline).
 
-- **A (08)** Read the table. Issued 141, not reviewed 43, outside jurisdiction (CODECHOCO) 5, concepto without copy 8, "no competence" 2.
-- **B (09, 10)** Checked the table against the PDFs (text layer for 84, OCR for 4; 51 image-only PDFs not OCRed, 6 of them OCRed in Stage C, so 45 remain unchecked). Agreement: issue date 27 agree / 8 disagree / 52 not found; receipt date 41 / 9 / 25 not found (8 ambiguous, 1 oficio date only); result 73 / 1 / 14 not found; oficio 32 / 1 / 55 not found. "Not found" is mostly a noisy text layer.
-- **C (11, 12, 13)** 63 proposals; the user's 36 decisions are in `data/manual/humboldt_corrections.csv` (stamp readings in `humboldt_pdf_manual_reads.csv`).
-- **D (14, 15)** Searched all RUNAP areas for the 12 conceptos with no RUNAP code (Group 1). 8 distinct candidates were approved (`data/manual/humboldt_candidates.csv`): rows 5, 7, 8, 9, 10, 12, 15, 16 of Humboldt's table. Duplicates of existing areas: rows 6 and 11; rows 13 and 16 share one PDF; row 14 has no data.
-- **E (16, then 02)** Applied the corrections, joined by RUNAP code only (no fuzzy matching), filled columns 15-17, 33, 34 and added 8 candidate rows (HUM-05 to HUM-16; RUNAP code and "Estado actual" blank).
+## Layout of every request file
+- Sheets: Instrucciones, Datos (33 columns), Diccionario, Listas (hidden, holds the dropdown lists), Fuentes.
+- **Row order in "Datos":** (1) guess rows, that is candidate areas without a RUNAP code and without a current status, whose name is our reading of a public source (Humboldt list and Stage 4F web search); (2) 10 entirely blank rows for areas we do not know; (3) all other rows, with the fewest filled cells first.
+- **Green cells** were pre-filled from public sources. Empty priority columns keep their light-yellow fill.
+- **Column 9 ("Fecha de socialización inicial") was deleted** from "Datos" and "Diccionario" (it was empty in every row). Later columns moved one place to the left (old 10 is now 9, ..., old 34 is now 33), and the column numbers quoted in the text were updated (for example item 6: "columna 29" is now "columna 28"; the concepto previo columns 15-17 are now 14-16). **"Fuentes" keeps the original column numbers**; a note on that sheet explains the shift, and its last column gives the row in "Datos".
+- "Fuentes": one row per filled cell (row ID, original column number, value, source URL or file, date accessed, notes, row in "Datos"), plus one row with the source of the example used in "Instrucciones".
+- Dropdowns: the category list has the regional categories of the template plus the national ones in RUNAP (Parque Nacional Natural, Santuario de Fauna y Flora, Santuario de Flora, Reserva Forestal Protectora Nacional, Distrito Nacional de Manejo Integrado, Vía Parque, Área Natural Única, Reserva Natural).
+- "Instrucciones" (all files, in Spanish): the Alcance asks for a row for every process the authority started, in any phase, even if the declaration was never or is not yet issued; the priority paragraph asks first for areas never or not yet declared; the example paragraph ("No conocemos los nombres...") uses a guessed area of the same authority when it has a clear one, otherwise the CAS example (Chicamocha dry forest); a line explains the green cells. The PNN file has the national title and one line saying that the concepto previo columns refer to the Academia Colombiana de Ciencias Exactas, Físicas y Naturales.
 
-### Rules applied
-Humboldt L -> col 15, M -> col 16, N -> col 17, PDF folder name -> col 33, radicado -> col 34 ("Oficio Humboldt N° x"). "No disponible" and results outside the dropdown are never written. Areas with several conceptos use the row chosen in the corrections file. Fuentes has one row per filled cell (source: Humboldt's reply file, row and column; PDF check status; OCR values marked "ocr (digits may be misread)"; values not checked marked "not checked against PDF"), plus rows with an empty value that record Humboldt's statements for cells left blank.
+## Sources and access dates
+| Source | What for | Accessed |
+|---|---|---|
+| RUNAP shapefile, https://storage.googleapis.com/pnn_geodatabase/runap/latest.zip | areas, categories, authorities, declared hectares, RUNAP code and registration date, boundaries | 10/10/2026 |
+| RUNAP area pages and API (`runapbackend.parquesnacionales.gov.co/v2/...`, https://runap.parquesnacionales.gov.co/area-protegida/{id}) | acts (declaration date and number, process type), departments and municipalities | 29/10/2026 |
+| PNN report, Anexo 4 (Portafolio de nuevas áreas y ampliaciones), 2023 | 5 new areas and 3 expansions in process (Stage 3 rows) | 29/10/2026 |
+| Humboldt Institute: reply to the derecho de petición (table and 143 PDFs), received 07/12/2026 | cols 14-16, 32, 33 in the final numbering, and 8 candidate rows. The public list page (source 3) was down; see Stage 4 notes | 07/12/2026 (read 14/12/2026) |
+| Stage 4F: authority web pages, planes de acción, informes de gestión, acuerdos and resoluciones, Minambiente draft resolution (2025), SECOP (datos.gov.co datasets jbjy-vk9h, p6dx-8zbt, f789-7hwg), news | 46 candidate areas approved by the user (guess rows). Every candidate has a source URL, passage and saved copy in `data/raw/stage4f/` (log: `data/intermediate/stage4f_downloads.csv`) | 21-22/12/2026 |
 
-### Known limitations
-- 45 image-only PDFs were not OCRed, so many dates are not checked against the document.
-- Rows 86 and 87 (and possibly 186) have a concepto dated after the RUNAP declaration act.
-- Humboldt row 25 is the same area as row 24 (RUNAP 1221, in construction): one row in the dataset, filled with the earliest concepto (row 25, 2016-2017); row 24 is noted in Fuentes.
-- HUM-16 (Trianon - Heliodora) has col 17 blank: the table says Favorable for row 16 and No favorable for row 13, with an identical PDF.
+## Scripts and run order
+Run from the project root with R 4.5.1 and the renv library (`renv::restore()`), in this order:
+
+| Script | What it does |
+|---|---|
+| 00_build_template.R (00b_check_template.R) | Rebuilds the template with openxlsx2 (sheets, headers, widths, fills, merges, frozen panes, hidden Listas, dropdowns); 00b compares it with the original. `build_template()` can also leave out one column (Stage 5). |
+| 01_runap_shapefile.R | Stage 1: downloads and reads the RUNAP shapefile, drops RNSC and mostly-marine areas, exports one declared-boundary shapefile per area, writes cols 2, 3, 6, 20, 21, 30, 32. |
+| 03_probe_runap_pages.R, 04_scrape_runap_acts.R | Stage 2: finds the RUNAP API behind the area pages and downloads every act; declaration date and number (cols 18, 19), process type (col 7), review list. |
+| 05_fetch_runap_geography.R | Stage 2: departments and municipalities (cols 4, 5) from `/v2/contextos/area/{id}`; overlap rule of 1%, slivers listed. |
+| 07_pnn_pipeline.R | Stage 3: rows for the new areas and expansions in the PNN report (Anexo 4). |
+| 06, 08-16 | Stage 4: Humboldt conceptos previos (list probe, reply of 07/12/2026, PDF checks and OCR, corrections, candidate areas, cols 14-16, 32, 33 in the final numbering). |
+| 17-17w, 18, 19 | Stage 4F: web search for candidate areas in the ruta de declaratoria (authorities, SECOP, documents, OCR), checks against RUNAP and the workbook, new rows, examples for the request text. |
+| 02_write_stage1_workbook.R, 02b_check_stage1.R | Collects every `stage*_fills.csv` and `*_new_rows.csv` and writes the 34-column workbook `data/intermediate/prefilled_before_stage5.xlsx` with Fuentes; 02b checks it. |
+| 20_scan_encoding.R | Stage 5: scans workbooks and CSVs for corrupted accents (`pre` before the split, `post` after). |
+| 21_build_master.R | Stage 5: final master (guess rows, 10 blank rows, sorted by filled cells; green cells; column 9 deleted; new Instrucciones text). |
+| 22_split_by_authority.R | Stage 5: one file per authority in `output/requests/` plus the cover texts in `output/requests/cover_text/`. |
+| 23_check_final.R | Stage 5: checks the master and every split file (structure, dropdowns, fills, order, Fuentes, text, rows vs master). |
+| 24_write_readme.R | Stage 5: this file. |
+| helpers.R, helpers_humboldt_pdf.R, helpers_stage5.R | Shared functions (cached downloads, issues log, Humboldt PDF reading, Stage 5 workbook writer). |
+
+Final run order: `01` -> `03`, `04`, `05` -> `07` -> `08`-`16` -> `17`-`19` -> `02` -> `02b` -> `20_scan_encoding.R pre` -> `21` -> `22` -> `20_scan_encoding.R post` -> `23` -> `24`. Manual inputs (the user's decisions) are in `data/manual/` and are never changed by a script.
+
+## Rules applied
+- Scope: national and regional public protected areas. RNSC and mostly-marine areas (more than 50% of the declared area marine) are excluded; indigenous and collective territories are excluded from the Stage 4F candidates.
+- No value is guessed or invented. Ambiguous values are left blank and logged (`data/intermediate/issues_log.csv`). "No disponible" is never written in a data cell.
+- Dates are text in DD/MM/AAAA. The RUNAP registration date (col 20 in the final numbering) is not the declaration date: many old areas show 2011 because RUNAP was created then.
+- Web requests are cached on disk under `data/raw/`, rate-limited to about 1 per second, with a descriptive User-Agent. Every CSV is written with `readr::write_excel_csv()`.
+
+## Counts
+Master: **501 rows** (440 RUNAP areas, 7 PNN pipeline rows, 8 Humboldt candidate rows, 46 Stage 4F candidate rows), **5482 filled cells**, 54 guess rows at the top, 10 blank rows.
+
+### By authority (split files)
+
+| Authority | File | Rows | Guess rows | Filled cells | Example in text |
+|---|---|---|---|---|---|
+| PNN | Solicitud_PNN.xlsx | 59 | 0 | 562 | WEB-CAS-01 |
+| MADS | Solicitud_MADS.xlsx | 58 | 0 | 573 | WEB-CAS-01 |
+| CAR Cundinamarca | Solicitud_CAR_CUNDINAMARCA.xlsx | 34 | 0 | 361 | WEB-CAS-01 |
+| CORTOLIMA | Solicitud_CORTOLIMA.xlsx | 37 | 3 | 363 | WEB-CORTOLIMA-01 |
+| CORPOGUAVIO | Solicitud_CORPOGUAVIO.xlsx | 26 | 1 | 297 | WEB-CAS-01 |
+| CVC | Solicitud_CVC.xlsx | 29 | 4 | 328 | WEB-CVC-01 |
+| CORANTIOQUIA | Solicitud_CORANTIOQUIA.xlsx | 30 | 9 | 301 | WEB-CORANTIOQUIA-01 |
+| CORNARE | Solicitud_CORNARE.xlsx | 20 | 0 | 272 | WEB-CAS-01 |
+| CORPOCALDAS | Solicitud_CORPOCALDAS.xlsx | 21 | 5 | 249 | WEB-CORPOCALDAS-01 |
+| CARDER | Solicitud_CARDER.xlsx | 18 | 1 | 209 | WEB-CAS-01 |
+| CORMACARENA | Solicitud_CORMACARENA.xlsx | 13 | 0 | 163 | WEB-CAS-01 |
+| CVS | Solicitud_CVS.xlsx | 12 | 1 | 161 | WEB-CAS-01 |
+| CAM | Solicitud_CAM.xlsx | 11 | 1 | 121 | WEB-CAS-01 |
+| CORPOGUAJIRA | Solicitud_CORPOGUAJIRA.xlsx | 12 | 2 | 155 | WEB-CORPOGUAJIRA-02 |
+| CDMB | Solicitud_CDMB.xlsx | 12 | 2 | 136 | WEB-CDMB-01 |
+| CORPOBOYACÁ | Solicitud_CORPOBOYACA.xlsx | 9 | 1 | 115 | WEB-CAS-01 |
+| CORPOCHIVOR | Solicitud_CORPOCHIVOR.xlsx | 8 | 0 | 126 | WEB-CAS-01 |
+| CORPONOR | Solicitud_CORPONOR.xlsx | 10 | 3 | 120 | WEB-CORPONOR-02 |
+| CORPORINOQUIA | Solicitud_CORPORINOQUIA.xlsx | 9 | 2 | 98 | WEB-CORPORINOQUIA-01 |
+| CRC | Solicitud_CRC.xlsx | 8 | 1 | 103 | WEB-CAS-01 |
+| CRA | Solicitud_CRA.xlsx | 6 | 0 | 90 | WEB-CAS-01 |
+| CORPONARIÑO | Solicitud_CORPONARINO.xlsx | 6 | 1 | 82 | WEB-CORPONARINO-01 |
+| CAS | Solicitud_CAS.xlsx | 6 | 1 | 51 | WEB-CAS-01 |
+| CODECHOCÓ | Solicitud_CODECHOCO.xlsx | 6 | 1 | 64 | WEB-CODECHOCO-01 |
+| CORPOURABÁ | Solicitud_CORPOURABA.xlsx | 5 | 0 | 61 | WEB-CAS-01 |
+| CRQ | Solicitud_CRQ.xlsx | 4 | 0 | 44 | WEB-CAS-01 |
+| CARSUCRE | Solicitud_CARSUCRE.xlsx | 4 | 1 | 38 | WEB-CAS-01 |
+| CORPOCESAR | Solicitud_CORPOCESAR.xlsx | 4 | 1 | 37 | WEB-CAS-01 |
+| CDA | Solicitud_CDA.xlsx | 5 | 3 | 35 | WEB-CAS-01 |
+| AMVA | Solicitud_AMVA.xlsx | 3 | 1 | 31 | WEB-CAS-01 |
+| CARDIQUE | Solicitud_CARDIQUE.xlsx | 2 | 1 | 25 | WEB-CAS-01 |
+| CORPAMAG | Solicitud_CORPAMAG.xlsx | 3 | 1 | 29 | WEB-CAS-01 |
+| CORPOAMAZONIA | Solicitud_CORPOAMAZONIA.xlsx | 6 | 4 | 42 | WEB-CORPOAMAZONIA-03 |
+| CORPOMOJANA | Solicitud_CORPOMOJANA.xlsx | 2 | 1 | 21 | WEB-CAS-01 |
+| CORALINA | Solicitud_CORALINA.xlsx | 1 | 0 | 9 | WEB-CAS-01 |
+| CSB | Solicitud_CSB.xlsx | 0 | 0 | 0 | WEB-CAS-01 |
+| DAGMA | Solicitud_DAGMA.xlsx | 1 | 1 | 5 | WEB-CAS-01 |
+| EPA Cartagena | Solicitud_EPA_CARTAGENA.xlsx | 0 | 0 | 0 | WEB-CAS-01 |
+| SDA | Solicitud_SDA.xlsx | 0 | 0 | 0 | WEB-CAS-01 |
+| Barranquilla Verde | Solicitud_BARRANQUILLA_VERDE.xlsx | 1 | 1 | 5 | WEB-CAS-01 |
+| **Total** | 40 files | 501 | 54 | 5482 |  |
+
+### Filled cells by column (master)
+
+| Col. (final) | Col. (original, as in Fuentes) | Columna | Filled cells |
+|---|---|---|---|
+| 1 | 1 | Código interno | 0 |
+| 2 | 2 | Nombre del área | 501 |
+| 3 | 3 | Autoridad ambiental | 501 |
+| 4 | 4 | Departamento(s) | 472 |
+| 5 | 5 | Municipio(s) | 475 |
+| 6 | 6 | Categoría propuesta | 457 |
+| 7 | 7 | Tipo de proceso | 195 |
+| 8 | 8 | Fecha de inicio de la iniciativa | 0 |
+| 9 | 10 | Fecha de delimitación | 0 |
+| 10 | 11 | ¿Requirió consulta previa? | 0 |
+| 11 | 12 | Fecha de inicio de consulta previa | 0 |
+| 12 | 13 | Fecha de cierre de consulta previa | 0 |
+| 13 | 14 | Fecha del documento síntesis | 0 |
+| 14 | 15 | Fecha de solicitud de concepto previo | 129 |
+| 15 | 16 | Fecha del concepto previo | 140 |
+| 16 | 17 | Sentido del concepto previo | 136 |
+| 17 | 18 | Fecha del acto de declaratoria | 216 |
+| 18 | 19 | Número del acto de declaratoria | 216 |
+| 19 | 20 | Código RUNAP | 440 |
+| 20 | 21 | Fecha de inscripción en RUNAP | 440 |
+| 21 | 22 | Fecha de adopción del plan de manejo | 0 |
+| 22 | 23 | Fechas estimadas | 0 |
+| 23 | 24 | Estado actual | 7 |
+| 24 | 25 | Fase actual | 7 |
+| 25 | 26 | Fecha de última actuación | 0 |
+| 26 | 27 | Motivo principal de demora o suspensión | 0 |
+| 27 | 28 | Fuente de financiación | 0 |
+| 28 | 29 | Nombre del shapefile del polígono propuesto | 0 |
+| 29 | 30 | Nombre del shapefile del polígono declarado | 440 |
+| 30 | 31 | Área propuesta (ha) | 0 |
+| 31 | 32 | Área declarada (ha) | 440 |
+| 32 | 33 | Documentos soporte | 130 |
+| 33 | 34 | Observaciones | 140 |
+
+## Known limitations
+- **Names on the guess rows are guesses.** They come from news, planes de acción, SECOP contract texts and a Minambiente draft resolution, and may be wrong, duplicated or already declared under another name. Six Stage 4F rows have a category or process type that is outside the dropdowns, left blank (Corpoamazonia 01, 02, 04, Barranquilla Verde 01, DAGMA 01, Corpomojana 01). 13 of 59 Stage 4F candidates were not approved and are not in the files. Open leads without a name (for example SECOP contracts for Cormacarena 2025-2026, CRA, Corpourabá 2026) are in the Stage 4F notes (`data/manual/stage4f_instructions.txt`); the request asks the authorities for them.
+- **Departments and municipalities** (cols 4-5) come from RUNAP's political-division overlap; entries under 1% of the overlap and "MARINO" are left out of the cells but kept in Fuentes. 29 rows have no department and 26 no municipality (RUNAP lists none, or the row is a candidate without a stated location).
+- **Humboldt (cols 14-16, 32, 33):** 45 image-only PDFs were not OCRed, so many dates are not checked against the document. Rows 86 and 87 (and possibly 186) of Humboldt's table have a concepto dated after the RUNAP declaration act. Humboldt row 25 and row 24 are one area (RUNAP 1221). HUM-16 (Trianon - Heliodora) has the result blank because Humboldt's table contradicts itself for one PDF. Humboldt's statements about cells it left blank are not in Fuentes (decision 22/12/2026); they stay in `data/intermediate/stage4_blank_notes.csv`.
+- **Declaration act and process type** (cols 7, 17, 18 in the final numbering): when an area has several acts (designation, recategorization, expansion) no act is picked automatically; they are in `data/intermediate/runap_review_list.csv`.
+- **Stage 3 rows** repeat what the PNN report of 2023 says (phase, status); they may be outdated.
+- **The "Alcance" text keeps the template's "iniciadas desde 2010"**, while the priority paragraph asks for every area whose process was started and not declared. The two are not reconciled; decide before sending.
+- **The contact line of "Instrucciones" is still the template placeholder** ("[Nombre, correo electrónico]") in every file. Fill it in before sending.
+- **Encoding:** the scan found no corrupted accents in the workbooks. Three CSVs hold text that looks odd but is not an encoding error of ours (OCR noise in the text layer of scanned Humboldt letters, and RUNAP's own literal "?" for quotation marks); they are listed as "explained" in `data/intermediate/encoding_scan_pre.csv`. SECOP's raw text had Windows-1252 punctuation as control characters; `17d_stage4f_secop.R` now converts it.
+- RUNAP changes over time: the shapefile is the version of 10/10/2026 and the act pages are those of 29/10/2026.

@@ -1,0 +1,41 @@
+PNN                    59 rows ( 0 guess),  562 cells, example WEB-CAS-01
+MADS                   58 rows ( 0 guess),  573 cells, example WEB-CAS-01
+CAR Cundinamarca       34 rows ( 0 guess),  361 cells, example WEB-CAS-01
+CORTOLIMA              37 rows ( 3 guess),  363 cells, example WEB-CORTOLIMA-01 (own)
+CORPOGUAVIO            26 rows ( 1 guess),  297 cells, example WEB-CAS-01
+CVC                    29 rows ( 4 guess),  328 cells, example WEB-CVC-01 (own)
+CORANTIOQUIA           30 rows ( 9 guess),  301 cells, example WEB-CORANTIOQUIA-01 (own)
+CORNARE                20 rows ( 0 guess),  272 cells, example WEB-CAS-01
+CORPOCALDAS            21 rows ( 5 guess),  249 cells, example WEB-CORPOCALDAS-01 (own)
+CARDER                 18 rows ( 1 guess),  209 cells, example WEB-CAS-01
+CORMACARENA            13 rows ( 0 guess),  163 cells, example WEB-CAS-01
+CVS                    12 rows ( 1 guess),  161 cells, example WEB-CAS-01
+CAM                    11 rows ( 1 guess),  121 cells, example WEB-CAS-01
+CORPOGUAJIRA           12 rows ( 2 guess),  155 cells, example WEB-CORPOGUAJIRA-02 (own)
+CDMB                   12 rows ( 2 guess),  136 cells, example WEB-CDMB-01 (own)
+CORPOBOYACÁ            9 rows ( 1 guess),  115 cells, example WEB-CAS-01
+CORPOCHIVOR             8 rows ( 0 guess),  126 cells, example WEB-CAS-01
+CORPONOR               10 rows ( 3 guess),  120 cells, example WEB-CORPONOR-02 (own)
+CORPORINOQUIA           9 rows ( 2 guess),   98 cells, example WEB-CORPORINOQUIA-01 (own)
+CRC                     8 rows ( 1 guess),  103 cells, example WEB-CAS-01
+CRA                     6 rows ( 0 guess),   90 cells, example WEB-CAS-01
+CORPONARIÑO            6 rows ( 1 guess),   82 cells, example WEB-CORPONARINO-01 (own)
+CAS                     6 rows ( 1 guess),   51 cells, example WEB-CAS-01 (own)
+CODECHOCÓ              6 rows ( 1 guess),   64 cells, example WEB-CODECHOCO-01 (own)
+CORPOURABÁ             5 rows ( 0 guess),   61 cells, example WEB-CAS-01
+CRQ                     4 rows ( 0 guess),   44 cells, example WEB-CAS-01
+CARSUCRE                4 rows ( 1 guess),   38 cells, example WEB-CAS-01
+CORPOCESAR              4 rows ( 1 guess),   37 cells, example WEB-CAS-01
+CDA                     5 rows ( 3 guess),   35 cells, example WEB-CAS-01
+AMVA                    3 rows ( 1 guess),   31 cells, example WEB-CAS-01
+CARDIQUE                2 rows ( 1 guess),   25 cells, example WEB-CAS-01
+CORPAMAG                3 rows ( 1 guess),   29 cells, example WEB-CAS-01
+CORPOAMAZONIA           6 rows ( 4 guess),   42 cells, example WEB-CORPOAMAZONIA-03 (own)
+CORPOMOJANA             2 rows ( 1 guess),   21 cells, example WEB-CAS-01
+CORALINA                1 rows ( 0 guess),    9 cells, example WEB-CAS-01
+CSB                     0 rows ( 0 guess),    0 cells, example WEB-CAS-01
+DAGMA                   1 rows ( 1 guess),    5 cells, example WEB-CAS-01
+EPA Cartagena           0 rows ( 0 guess),    0 cells, example WEB-CAS-01
+SDA                     0 rows ( 0 guess),    0 cells, example WEB-CAS-01
+Barranquilla Verde      1 rows ( 1 guess),    5 cells, example WEB-CAS-01
+Files written: 40 | rows: 501 | filled cells: 5482 

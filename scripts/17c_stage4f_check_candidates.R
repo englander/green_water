@@ -2,7 +2,7 @@
 # Stage 4F. Take the candidates found by web search (data/intermediate/stage4f_candidates_found.csv,
 # written by hand from the saved sources), check each one against
 #   (a) the FULL RUNAP shapefile (all conditions and categories, incl. RNSC and marine areas), and
-#   (b) every row of output/Colombia_PA_data_request_prefilled.xlsx (incl. HUM and PNN rows),
+#   (b) every row of data/intermediate/prefilled_before_stage5.xlsx (incl. HUM and PNN rows),
 # add the saved file and access date from the download log, and APPEND the new candidates to the
 # review file data/manual/stage4f_candidates.csv. Rows already in that file (the user's review) are
 # never changed: candidates whose candidate_id is already there are skipped.
@@ -59,7 +59,7 @@ runap <- st_read(file.path(dir_raw, "runap", "runap.shp"), quiet = TRUE) |> st_d
   transmute(id = as.character(ap_id), label = ap_nombre, authority = organizaci,
             name_norm = norm_name(ap_nombre), detail = paste(ap_categor, condicion, sep = " / "))
 
-wb <- wb_load(file.path(dir_out, "Colombia_PA_data_request_prefilled.xlsx"))
+wb <- wb_load(file.path(dir_int, "prefilled_before_stage5.xlsx"))
 datos <- wb_to_df(wb, sheet = "Datos", start_row = 4, col_names = FALSE, skip_empty_rows = FALSE)
 wb_rows <- tibble(id = as.character(seq_len(nrow(datos)) + 3L), label = datos$B, authority = datos$C) |>
   filter(!is.na(label)) |> mutate(name_norm = norm_name(label))

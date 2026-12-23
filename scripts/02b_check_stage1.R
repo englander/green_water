@@ -1,5 +1,5 @@
 # 02b_check_stage1.R ------------------------------------------------------------------
-# Reads output/Colombia_PA_data_request_prefilled.xlsx back and reports what it contains:
+# Reads data/intermediate/prefilled_before_stage5.xlsx back and reports what it contains:
 # sheets, filled cells per column, Fuentes vs Datos, the category dropdown, and the
 # formatting of the national categories added to "Listas". Also confirms the original
 # template file is unchanged (its modification time and size are printed).
@@ -9,7 +9,7 @@
 source("scripts/00_build_template.R")      # for the column names (COLUMNAS)
 library(openxlsx2)
 
-OUT_FILE <- file.path(dir_out, "Colombia_PA_data_request_prefilled.xlsx")
+OUT_FILE <- file.path(dir_int, "prefilled_before_stage5.xlsx")   # written by 02 (Stage 5 writes the final master)
 chk <- wb_load(OUT_FILE)
 
 datos <- wb_to_df(chk, "Datos", start_row = 4, col_names = FALSE, skip_empty_rows = FALSE, skip_empty_cols = FALSE)

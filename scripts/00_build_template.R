@@ -36,6 +36,12 @@ INSTRUCCIONES <- c(
 INSTR_BOLD   <- c(3, 6, 16)                 # section titles (row 1 is the 13 pt title)
 INSTR_TALL   <- c(4, 10, 12, 13)            # rows with a 28.5 pt height
 
+# National categories that appear in RUNAP (Stage 1 adds them to the dropdown; the list may hold more than the data uses,
+# e.g. "Vía Parque", whose only area is excluded as marine). 02 and 21 both build the dropdown from this vector.
+CATEGORIAS_NACIONALES <- c("Parque Nacional Natural", "Santuario de Fauna y Flora", "Santuario de Flora",
+                           "Reserva Forestal Protectora Nacional", "Distrito Nacional de Manejo Integrado",
+                           "Vía Parque", "Área Natural Única", "Reserva Natural")
+
 # Regional categories already in the template; Stage 1 adds the national ones
 CATEGORIAS_TEMPLATE <- c(
   "Parque Natural Regional (PNR)", "Reserva Forestal Protectora Regional (RFPR)",
@@ -156,9 +162,36 @@ ancho_xml <- function(w) w - 0.711
 
 # ---- 3. Builder -----------------------------------------------------------------
 
+# Column references in text ("columna 29", "columnas 15–17", "column 29") after column `drop` is deleted:
+# every number above `drop` goes down by one (Stage 5 deletes column 9).
+renumber_refs <- function(x, drop) {
+  shift <- \(n) ifelse(as.integer(n) > drop, as.integer(n) - 1L, as.integer(n))
+  str_replace_all(x, "(?i)(columnas?|columns?) (\\d+)(?:([\u2013-])(\\d+))?", \(m) {
+    g <- str_match(m, "(?i)(columnas?|columns?) (\\d+)(?:([\u2013-])(\\d+))?")
+    paste0(g[, 2], " ", shift(g[, 3]), if_else(is.na(g[, 5]), "", paste0(g[, 4], shift(g[, 5]))))
+  })
+}
+
 # categorias:  entries for the category dropdown (Listas column A)
 # n_data_rows: number of formatted data rows in "Datos" (the template has 200)
-build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L) {
+# drop_col:    NULL, or the number of one column of the 34 to leave out (Stage 5: "Fecha de socialización inicial").
+#              Headers, widths, groups, dropdown columns, Diccionario rows and column references in the text are
+#              renumbered. The 34-column template is the default.
+# instr:       NULL, or list(text, bold, tall, tall_h) to replace the text of "Instrucciones": the rows of its bold lines,
+#              the rows that are taller and their heights in points (tall_h, default 28.5)
+build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L, drop_col = NULL, instr = NULL) {
+  # Local copies of the column definitions, so the code below is the same with or without a deleted column
+  if (!is.null(drop_col)) {
+    stopifnot(length(drop_col) == 1, drop_col %in% seq_len(nrow(COLUMNAS)))
+    COLUMNAS     <- COLUMNAS[-drop_col, ] |> mutate(across(c(desc_es, desc_en), \(x) renumber_refs(x, drop_col)))
+    GRUPOS       <- GRUPOS |> mutate(desde = desde - (desde > drop_col), hasta = hasta - (hasta >= drop_col))
+    DICC_ALTURAS <- DICC_ALTURAS[-drop_col]
+    LISTA_LIBRE  <- ifelse(LISTA_LIBRE > drop_col, LISTA_LIBRE - 1L, LISTA_LIBRE)
+  }
+  INSTR_TALL_H <- 28.5
+  if (!is.null(instr)) { INSTRUCCIONES <- instr$text; INSTR_BOLD <- instr$bold; INSTR_TALL <- instr$tall; INSTR_TALL_H <- instr$tall_h %||% 28.5 }
+  nc    <- nrow(COLUMNAS)                      # number of columns of "Datos"
+  ultcol <- int2col(nc)                        # letter of the last column
   listas <- LISTAS
   listas$categoria$values <- categorias
   ultima <- 3L + n_data_rows                      # last formatted row of "Datos"
@@ -181,7 +214,7 @@ build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L)
     wb_add_cell_style("Instrucciones", dims_all, vertical = "top", wrap_text = TRUE) |>
     wb_set_col_widths("Instrucciones", cols = 1, widths = ancho_xml(110)) |>
     wb_set_row_heights("Instrucciones", rows = 1, heights = 16.5) |>
-    wb_set_row_heights("Instrucciones", rows = INSTR_TALL, heights = 28.5)
+    wb_set_row_heights("Instrucciones", rows = INSTR_TALL, heights = INSTR_TALL_H)
 
   ## Datos --------------------------------------------------------------------
   # Row 1: merged column-group banners
@@ -198,19 +231,19 @@ build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L)
   }
 
   # Rows 2 and 3: Spanish and English headers
-  wb$add_data("Datos", as.data.frame(t(paste0(1:34, ". ", COLUMNAS$es))), dims = "A2", col_names = FALSE)
+  wb$add_data("Datos", as.data.frame(t(paste0(seq_len(nc), ". ", COLUMNAS$es))), dims = "A2", col_names = FALSE)
   wb$add_data("Datos", as.data.frame(t(COLUMNAS$en)), dims = "A3", col_names = FALSE)
   wb <- wb |>
-    wb_add_fill("Datos", "A2:AH2", color = wb_color(hex = "FFDDEBF7")) |>
-    fuente_arial("Datos", "A2:AH2", bold = TRUE) |>
-    wb_add_font("Datos", "A3:AH3", name = "Arial", size = 9, italic = TRUE, color = wb_color(hex = "FF595959")) |>
-    wb_add_cell_style("Datos", "A2:AH3", horizontal = "center", vertical = "center", wrap_text = TRUE) |>
-    borde_fino("Datos", "A2:AH3") |>
+    wb_add_fill("Datos", paste0("A2:", ultcol, "2"), color = wb_color(hex = "FFDDEBF7")) |>
+    fuente_arial("Datos", paste0("A2:", ultcol, "2"), bold = TRUE) |>
+    wb_add_font("Datos", paste0("A3:", ultcol, "3"), name = "Arial", size = 9, italic = TRUE, color = wb_color(hex = "FF595959")) |>
+    wb_add_cell_style("Datos", paste0("A2:", ultcol, "3"), horizontal = "center", vertical = "center", wrap_text = TRUE) |>
+    borde_fino("Datos", paste0("A2:", ultcol, "3")) |>
     wb_set_row_heights("Datos", rows = 2, heights = 48) |>
     wb_set_row_heights("Datos", rows = 3, heights = 30)
 
   # Data rows: text format, light-yellow fill on priority columns
-  dims_datos <- paste0("A4:AH", ultima)
+  dims_datos <- paste0("A4:", ultcol, ultima)
   wb <- wb |>
     wb_add_numfmt("Datos", dims_datos, numfmt = 49) |>
     fuente_arial("Datos", dims_datos) |>
@@ -223,7 +256,7 @@ build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L)
   }
 
   wb <- wb |>
-    wb_set_col_widths("Datos", cols = 1:34, widths = ancho_xml(COLUMNAS$ancho)) |>
+    wb_set_col_widths("Datos", cols = seq_len(nc), widths = ancho_xml(COLUMNAS$ancho)) |>
     wb_freeze_pane("Datos", first_active_row = 4, first_active_col = 3)
 
   # Dropdown validations point at the hidden "Listas" sheet
@@ -248,7 +281,7 @@ build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L)
     if (is.na(l)) "Texto libre / fecha" else paste(listas[[l]]$values, collapse = "; ")
   })
   dicc <- tibble::tibble(
-    `#` = 1:34, Grupo = grupo_col, Columna = COLUMNAS$es, `Column (EN)` = COLUMNAS$en,
+    `#` = seq_len(nc), Grupo = grupo_col, Columna = COLUMNAS$es, `Column (EN)` = COLUMNAS$en,
     `Descripción` = COLUMNAS$desc_es, `Description (EN)` = COLUMNAS$desc_en, Opciones = opciones
   )
   wb$add_data("Diccionario", dicc, dims = "A1", col_names = TRUE)
@@ -256,9 +289,9 @@ build_template <- function(categorias = CATEGORIAS_TEMPLATE, n_data_rows = 200L)
   for (j in prioritarias) wb$add_data("Diccionario", "Sí", dims = paste0("H", j + 1L), col_names = FALSE)
 
   wb <- wb |>
-    fuente_arial("Diccionario", "A1:H35") |>
-    borde_fino("Diccionario", "A1:H35") |>
-    wb_add_cell_style("Diccionario", "A2:H35", vertical = "top", wrap_text = TRUE) |>
+    fuente_arial("Diccionario", paste0("A1:H", nc + 1L)) |>
+    borde_fino("Diccionario", paste0("A1:H", nc + 1L)) |>
+    wb_add_cell_style("Diccionario", paste0("A2:H", nc + 1L), vertical = "top", wrap_text = TRUE) |>
     wb_add_fill("Diccionario", "A1:H1", color = wb_color(hex = "FF1F4E78")) |>
     wb_add_font("Diccionario", "A1:H1", name = "Arial", size = 11, bold = TRUE, color = BLANCO) |>
     wb_add_cell_style("Diccionario", "A1:H1", vertical = "center", wrap_text = TRUE)

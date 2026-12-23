@@ -11,7 +11,7 @@ source("scripts/helpers.R")
 library(sf)
 library(openxlsx2)
 
-wb <- wb_load(file.path(dir_out, "Colombia_PA_data_request_prefilled.xlsx"))
+wb <- wb_load(file.path(dir_int, "prefilled_before_stage5.xlsx"))
 datos <- wb_to_df(wb, sheet = "Datos", start_row = 4, col_names = FALSE)
 in_workbook <- datos |> count(authority = C, name = "n_workbook_rows") |> filter(!is.na(authority))
 
