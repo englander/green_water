@@ -19,28 +19,30 @@ stopifnot(length(urban) == 5)
 cells <- read_chr(file.path(dir_int, "stage1_fills.csv")) |> filter(!str_starts(row_id, "URB-"))
 rows  <- cells |> filter(col == "3", value %in% urban) |> select(row_id, authority = value)
 
-# Decision for every urban row (the script stops if a new urban row appears without one)
+# Decision for every urban row (the script stops if a new urban row appears without one).
+# `obs` is the Spanish note the CAR reads on the copied row.
 decisions <- tribble(
-  ~row_id,                    ~copy_to, ~new_row_id,   ~reason,
-  "RUNAP-418",                NA,       NA,            "Cerro Nutibara: urban hill in Medellín declared by AMVA (Resolución 511 of 2009); no CAR involved.",
-  "RUNAP-593",                NA,       NA,            "Cerro El Volador: urban hill in Medellín declared by AMVA (Resolución 510 of 2009); no CAR involved.",
-  "HUM-16",                   NA,       NA,            "Trianón - Heliodora (Envigado): AMVA area; the only CAR mention is Humboldt's duplicate row under CDMB (in Santander), which is misfiled.",
+  ~row_id,                    ~copy_to, ~new_row_id,   ~reason, ~obs,
+  "RUNAP-418",                NA,       NA,            "Cerro Nutibara: urban hill in Medellín declared by AMVA (Resolución 511 of 2009); no CAR involved.", NA,
+  "RUNAP-593",                NA,       NA,            "Cerro El Volador: urban hill in Medellín declared by AMVA (Resolución 510 of 2009); no CAR involved.", NA,
+  "HUM-16",                   NA,       NA,            "Trianón - Heliodora (Envigado): AMVA area; the only CAR mention is Humboldt's duplicate row under CDMB (in Santander), which is misfiled.", NA,
   "WEB-BARRANQUILLAVERDE-01", "CRA",    "URB-CRA-01",  "Ciénaga de Mallorquín: the proposed polygon exceeds Barranquilla Verde's jurisdiction; the CRA said it intends to join the declaration (Minambiente diagnosis, 2024) and contracted a management plan.",
-  "WEB-DAGMA-01",             NA,       NA,            "Cuenca Media del Río Lili (Cali): the CVC stated that the declaration of the reserve is DAGMA's (El País, 06/07/2026); not copied, please confirm.")
+  "Según las fuentes, esa entidad adelanta la ruta de declaratoria, el polígono propuesto supera su jurisdicción y la CRA manifestó su intención de participar. Si la CRA no participa en este proceso, por favor indíquelo aquí.",
+  "WEB-DAGMA-01",             "CVC",    "URB-CVC-01",  "Cuenca Media del Río Lili (Cali): the CVC states that the declaration of the reserve is DAGMA's, but works overlapping the reserve were suspended by the CVC (El País, 06/07/2026); copied by user decision of 23/12/2026.",
+  "Según una noticia de El País (06/07/2026), la reserva está protegida por el Acuerdo Municipal 0527 de 2021, su declaratoria corresponde al Dagma y la CVC suspendió unas obras que se superponen en parte con ella. Si la CVC participó en la declaratoria, complete los datos que conozca; si no participó, por favor indíquelo aquí.")
 stopifnot("an urban row has no decision" = setequal(rows$row_id, decisions$row_id))
 
 name_of <- \(id) cells$value[cells$row_id == id & cells$col == "2"]
 report <- rows |> left_join(decisions, by = "row_id") |> mutate(area = map_chr(row_id, name_of), .after = row_id)
-write_excel_csv(report, file.path(dir_int, "urban_authority_rows.csv"), na = "")
+write_excel_csv(select(report, -obs), file.path(dir_int, "urban_authority_rows.csv"), na = "")
 
 copies <- filter(report, !is.na(copy_to))
 fills <- map(seq_len(nrow(copies)), \(i) {
   r <- copies[i, ]
   car <- acro$authority[acro$acronym == r$copy_to]
   orig <- filter(cells, row_id == r$row_id, col != "34")
-  obs <- paste0("Fila copiada de ", r$authority, " (autoridad ambiental urbana, a la que no se envía esta solicitud). ",
-                "Según las fuentes, esa entidad adelanta la ruta de declaratoria, el polígono propuesto supera su jurisdicción y la ",
-                r$copy_to, " manifestó su intención de participar. Si la ", r$copy_to, " no participa en este proceso, por favor indíquelo aquí.")
+  # the note in "Observaciones" that the CAR reads
+  obs <- paste0("Fila copiada de ", r$authority, " (autoridad ambiental urbana, a la que no se envía esta solicitud). ", r$obs)
   tpl <- filter(orig, col == "2")
   bind_rows(
     orig |> mutate(value = if_else(col == "3", car, value),

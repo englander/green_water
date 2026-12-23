@@ -20,7 +20,7 @@ Written by `scripts/24_write_readme.R` on 23/12/2026. Never edit the workbooks b
 
 ## Urban environmental authorities (decision of 23/12/2026)
 - No request is sent to AMVA, DAGMA, EPA Cartagena, SDA or Barranquilla Verde: their areas are inside city limits, outside the scope of the study. `22_split_by_authority.R` writes no file for them; their rows stay in the master.
-- Rows of these authorities (`data/intermediate/urban_authority_rows.csv`): Parque Ecológico Cerro Nutibara (RUNAP-418); Metropolitano Cerro el Volador (RUNAP-593); Trianon - Heliodora (HUM-16); Ciénaga de Mallorquín (WEB-BARRANQUILLAVERDE-01, copied to the CRA file as URB-CRA-01); Reserva Ecológica Distrital Cuenca Media del Río Lili (WEB-DAGMA-01).
+- Rows of these authorities (`data/intermediate/urban_authority_rows.csv`): Parque Ecológico Cerro Nutibara (RUNAP-418); Metropolitano Cerro el Volador (RUNAP-593); Trianon - Heliodora (HUM-16); Ciénaga de Mallorquín (WEB-BARRANQUILLAVERDE-01, copied to the CRA file as URB-CRA-01); Reserva Ecológica Distrital Cuenca Media del Río Lili (WEB-DAGMA-01, copied to the CVC file as URB-CVC-01).
 - A copied row carries a note in the last column ("Observaciones") and in Fuentes. The master therefore holds both the original and the copy.
 
 ## Sources and access dates
@@ -31,7 +31,7 @@ Written by `scripts/24_write_readme.R` on 23/12/2026. Never edit the workbooks b
 | PNN report, Anexo 4 (Portafolio de nuevas áreas y ampliaciones), 2023 | 5 new areas and 3 expansions in process (Stage 3 rows) | 29/10/2026 |
 | Humboldt Institute: reply to the derecho de petición (table and 143 PDFs), received 07/12/2026 | cols 14-16, 32, 33 in the final numbering, and 8 candidate rows. The public list page (source 3) was down; see Stage 4 notes | 07/12/2026 (read 14/12/2026) |
 | Stage 4F: authority web pages, planes de acción, informes de gestión, acuerdos and resoluciones, Minambiente draft resolution (2025), SECOP (datos.gov.co datasets jbjy-vk9h, p6dx-8zbt, f789-7hwg), news | 46 candidate areas approved by the user (guess rows). Every candidate has a source URL, passage and saved copy in `data/raw/stage4f/` (log: `data/intermediate/stage4f_downloads.csv`) | 21-22/12/2026 |
-| Stage 4G: MADS resolutions on zonas de protección y desarrollo (1814 de 2015 and later, draft resolutions) and the MADS layers 'Reservas Temporales' and 'OTL Zonas de Protección y Desarrollo' | 11 candidate rows and cells 4-5 of 9 existing rows. Log: `data/intermediate/stage4g_downloads.csv` | 23/12/2026 |
+| Stage 4G: MADS resolutions on zonas de protección y desarrollo (1814 de 2015 and later, draft resolutions), the MADS layers 'Reservas Temporales' and 'OTL Zonas de Protección y Desarrollo', and the temporary reserve Res. 221 de 2025 | 12 candidate rows and cells 4-5 of 9 existing rows. Log: `data/intermediate/stage4g_downloads.csv` | 23/12/2026 |
 | OCHA/HDX COD-AB Colombia municipal boundaries (source DANE, CC BY-IGO), https://data.humdata.org/dataset/cod-ab-col | municipalities and departments overlapped by a zone, internal check only (the DANE geoportal refuses scripted requests) | 23/12/2026 |
 
 ## Scripts and run order
@@ -57,7 +57,7 @@ Run from the project root with R 4.5.1 and the renv library (`renv::restore()`),
 | 24_write_readme.R | Stage 5: this file. |
 | helpers.R, helpers_humboldt_pdf.R, helpers_stage5.R | Shared functions (cached downloads, issues log, Humboldt PDF reading, Stage 5 workbook writer). |
 
-Final run order: `01` -> `03`, `04`, `05` -> `07` -> `08`-`16` -> `17`-`19` (4F) -> `18b`-`18f` (4G, review files) -> `18` -> `18g` -> `18h` -> `02` -> `02b` -> `19` -> `21` -> `20_scan_encoding.R pre` -> `22` -> `20_scan_encoding.R post` -> `23` -> `24`. `18f` stops if the review files already hold approve values. Manual inputs (the user's decisions) are in `data/manual/` and are never changed by a script.
+Final run order: `01` -> `03`, `04`, `05` -> `07` -> `08`-`16` -> `17`-`19` (4F) -> `18b`-`18f` (4G, review files) -> `18` -> `18g` -> `18h` -> `02` -> `02b` -> `19` -> `21` -> `20_scan_encoding.R pre` -> `22` -> `20_scan_encoding.R post` -> `23` -> `24`. Manual inputs (the user's decisions) are in `data/manual/`; when `18f` rebuilds its two review files it carries over the decision columns already in them.
 
 ## Rules applied
 - Scope: national and regional public protected areas. RNSC and mostly-marine areas (more than 50% of the declared area marine) are excluded; indigenous and collective territories are excluded from the Stage 4F candidates.
@@ -67,7 +67,7 @@ Final run order: `01` -> `03`, `04`, `05` -> `07` -> `08`-`16` -> `17`-`19` (4F)
 - Web requests are cached on disk under `data/raw/`, rate-limited to about 1 per second, with a descriptive User-Agent. Every CSV is written with `readr::write_excel_csv()`.
 
 ## Counts
-Master: **513 rows** (440 RUNAP areas, 7 PNN pipeline rows, 8 Humboldt candidate rows, 46 Stage 4F candidate rows, 11 Stage 4G zone rows, 1 copy of an urban-authority row), **5545 filled cells**, 63 guess rows in the authority files, 10 blank rows.
+Master: **515 rows** (440 RUNAP areas, 7 PNN pipeline rows, 8 Humboldt candidate rows, 46 Stage 4F candidate rows, 12 Stage 4G zone rows, 2 copies of urban-authority rows), **5554 filled cells**, 65 guess rows in the authority files, 10 blank rows.
 
 ### By authority (split files)
 
@@ -78,7 +78,7 @@ Master: **513 rows** (440 RUNAP areas, 7 PNN pipeline rows, 8 Humboldt candidate
 | CAR Cundinamarca | Solicitud_CAR_CUNDINAMARCA.xlsx | 34 | 0 | 361 | WEB-CAS-01 |
 | CORTOLIMA | Solicitud_CORTOLIMA.xlsx | 37 | 3 | 365 | WEB-CORTOLIMA-01 |
 | CORPOGUAVIO | Solicitud_CORPOGUAVIO.xlsx | 26 | 1 | 297 | WEB-CAS-01 |
-| CVC | Solicitud_CVC.xlsx | 29 | 4 | 328 | WEB-CVC-01 |
+| CVC | Solicitud_CVC.xlsx | 30 | 5 | 334 | WEB-CVC-01 |
 | CORANTIOQUIA | Solicitud_CORANTIOQUIA.xlsx | 30 | 9 | 301 | WEB-CORANTIOQUIA-01 |
 | CORNARE | Solicitud_CORNARE.xlsx | 20 | 0 | 272 | WEB-CAS-01 |
 | CORPOCALDAS | Solicitud_CORPOCALDAS.xlsx | 21 | 5 | 251 | WEB-CORPOCALDAS-01 |
@@ -87,7 +87,7 @@ Master: **513 rows** (440 RUNAP areas, 7 PNN pipeline rows, 8 Humboldt candidate
 | CVS | Solicitud_CVS.xlsx | 12 | 1 | 161 | WEB-CAS-01 |
 | CAM | Solicitud_CAM.xlsx | 11 | 1 | 121 | WEB-CAS-01 |
 | CORPOGUAJIRA | Solicitud_CORPOGUAJIRA.xlsx | 12 | 2 | 155 | WEB-CORPOGUAJIRA-02 |
-| CDMB | Solicitud_CDMB.xlsx | 12 | 2 | 139 | WEB-CDMB-01 |
+| CDMB | Solicitud_CDMB.xlsx | 13 | 3 | 142 | WEB-CDMB-01 |
 | CORPOBOYACÁ | Solicitud_CORPOBOYACA.xlsx | 9 | 1 | 115 | WEB-CAS-01 |
 | CORPOCHIVOR | Solicitud_CORPOCHIVOR.xlsx | 8 | 0 | 126 | WEB-CAS-01 |
 | CORPONOR | Solicitud_CORPONOR.xlsx | 20 | 13 | 161 | WEB-CORPONOR-02 |
@@ -108,19 +108,19 @@ Master: **513 rows** (440 RUNAP areas, 7 PNN pipeline rows, 8 Humboldt candidate
 | CORPOMOJANA | Solicitud_CORPOMOJANA.xlsx | 2 | 1 | 21 | WEB-CAS-01 |
 | CORALINA | Solicitud_CORALINA.xlsx | 1 | 0 | 9 | WEB-CAS-01 |
 | CSB | Solicitud_CSB.xlsx | 0 | 0 | 0 | WEB-CAS-01 |
-| **Total** | 35 files | 508 | 63 | 5504 |  |
+| **Total** | 35 files | 510 | 65 | 5513 |  |
 
 ### Filled cells by column (master)
 
 | Col. (final) | Col. (original, as in Fuentes) | Columna | Filled cells |
 |---|---|---|---|
 | 1 | 1 | Código interno | 0 |
-| 2 | 2 | Nombre del área | 513 |
-| 3 | 3 | Autoridad ambiental | 513 |
-| 4 | 4 | Departamento(s) | 490 |
-| 5 | 5 | Municipio(s) | 493 |
+| 2 | 2 | Nombre del área | 515 |
+| 3 | 3 | Autoridad ambiental | 515 |
+| 4 | 4 | Departamento(s) | 492 |
+| 5 | 5 | Municipio(s) | 494 |
 | 6 | 6 | Categoría propuesta | 458 |
-| 7 | 7 | Tipo de proceso | 196 |
+| 7 | 7 | Tipo de proceso | 197 |
 | 8 | 8 | Fecha de inicio de la iniciativa | 0 |
 | 9 | 10 | Fecha de delimitación | 0 |
 | 10 | 11 | ¿Requirió consulta previa? | 0 |
@@ -146,16 +146,16 @@ Master: **513 rows** (440 RUNAP areas, 7 PNN pipeline rows, 8 Humboldt candidate
 | 30 | 31 | Área propuesta (ha) | 0 |
 | 31 | 32 | Área declarada (ha) | 440 |
 | 32 | 33 | Documentos soporte | 130 |
-| 33 | 34 | Observaciones | 141 |
+| 33 | 34 | Observaciones | 142 |
 
 ## Known limitations
 - **Names on the guess rows are guesses.** They come from news, planes de acción, SECOP contract texts and a Minambiente draft resolution, and may be wrong, duplicated or already declared under another name. Six Stage 4F rows have a category or process type that is outside the dropdowns, left blank (Corpoamazonia 01, 02, 04, Barranquilla Verde 01, DAGMA 01, Corpomojana 01). 13 of 59 Stage 4F candidates were not approved and are not in the files. Open leads without a name (for example SECOP contracts for Cormacarena 2025-2026, CRA, Corpourabá 2026) are in the Stage 4F notes (`data/manual/stage4f_instructions.txt`); the request asks the authorities for them.
-- **Departments and municipalities** (cols 4-5) come from RUNAP's political-division overlap; entries under 1% of the overlap and "MARINO" are left out of the cells but kept in Fuentes. 23 rows have no department and 20 no municipality (RUNAP lists none, or the row is a candidate without a stated location).
+- **Departments and municipalities** (cols 4-5) come from RUNAP's political-division overlap; entries under 1% of the overlap and "MARINO" are left out of the cells but kept in Fuentes. 23 rows have no department and 21 no municipality (RUNAP lists none, or the row is a candidate without a stated location).
 - **Humboldt (cols 14-16, 32, 33):** 45 image-only PDFs were not OCRed, so many dates are not checked against the document. Rows 86 and 87 (and possibly 186) of Humboldt's table have a concepto dated after the RUNAP declaration act. Humboldt row 25 and row 24 are one area (RUNAP 1221). HUM-16 (Trianon - Heliodora) has the result blank because Humboldt's table contradicts itself for one PDF. Humboldt's statements about cells it left blank are not in Fuentes (decision 22/12/2026); they stay in `data/intermediate/stage4_blank_notes.csv`.
 - **Declaration act and process type** (cols 7, 17, 18 in the final numbering): when an area has several acts (designation, recategorization, expansion) no act is picked automatically; they are in `data/intermediate/runap_review_list.csv`.
 - **Stage 3 rows** repeat what the PNN report of 2023 says (phase, status); they may be outdated.
 - **The "Alcance" text keeps the template's "iniciadas desde 2010"**, while the priority paragraph asks for every area whose process was started and not declared. The two are not reconciled; decide before sending.
 - **The contact line of "Instrucciones" is still the template placeholder** ("[Nombre, correo electrónico]") in every file. Fill it in before sending.
 - **Encoding:** the scan found no corrupted accents in the workbooks. Three CSVs hold text that looks odd but is not an encoding error of ours (OCR noise in the text layer of scanned Humboldt letters, and RUNAP's own literal "?" for quotation marks); they are listed as "explained" in `data/intermediate/encoding_scan_pre.csv`. SECOP's raw text had Windows-1252 punctuation as control characters; `17d_stage4f_secop.R` now converts it.
-- **Stage 4G:** rows from zones that were later dropped from the MADS layers rest on 2015-2021 resolutions; the process may have ended or continued since. Temporary reserves of 2025-2026 are not in the files until the user approves them. `data/raw/stage4g/docs/res_2157_2017_acmineria.pdf` is the draft of Resolución 1987 de 2018, not Resolución 2157; the polygon list built from it (18d) may carry its numbering under 2157.
+- **Stage 4G:** rows from zones that were later dropped from the MADS layers rest on 2015-2021 resolutions; the process may have ended or continued since. Of the five temporary reserves of 2025-2026, only Res. 221 de 2025 gives a row (the CDMB proposal "Bosques de Matanza - Suratá" named in it, with no phase or date); the user did not approve the others. The file logged as `res_2157_2017_acmineria.pdf` is really the draft of Resolución 1987 de 2018; the polygon list uses the official Resolución 2157 attachment.
 - RUNAP changes over time: the shapefile is the version of 10/10/2026 and the act pages are those of 29/10/2026.

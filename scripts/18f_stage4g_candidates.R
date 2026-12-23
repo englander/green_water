@@ -16,15 +16,17 @@
 # Run from the project root:  Rscript scripts/18f_stage4g_candidates.R
 
 source("scripts/helpers.R")
-library(openxlsx2)
 library(stringdist)
 MATCH_MIN <- 0.85
 
-# This script rewrites the two review files with blank approve columns: stop if they already hold review decisions
-for (f in file.path("data/manual", c("stage4g_candidates.csv", "stage4g_fill_candidates.csv"))) {
-  if (file.exists(f) && any(!is.na(read_csv(f, show_col_types = FALSE, col_types = cols(.default = col_character()))$approve))) {
-    stop(f, " already has approve values; move it aside before rebuilding the review files.")
-  }
+# The two review files are rebuilt, but the review decisions already in them are carried over (by row key)
+keep_review <- function(new, file, key) {
+  if (!file.exists(file)) return(new)
+  old <- read_csv(file, show_col_types = FALSE, col_types = cols(.default = col_character()))
+  new <- mutate(new, across(all_of(key), as.character))
+  stopifnot("a reviewed row would disappear from the review file" = !nrow(anti_join(filter(old, !is.na(approve)), new, by = key)))
+  review <- intersect(c("approve", "corrected_name", "review_note", "recommendation"), names(old))
+  new |> select(-any_of(review)) |> left_join(select(old, all_of(c(key, review))), by = key)
 }
 
 pol <- read_csv(file.path(dir_int, "stage4g_polygons.csv"), show_col_types = FALSE, col_types = cols(.default = col_character()))
@@ -38,13 +40,13 @@ acr <- read_csv("data/manual/stage4f_authority_acronyms.csv", show_col_types = F
 akey <- \(x) x |> stringi::stri_trans_general("Latin-ASCII") |> str_to_lower() |> str_replace_all("[^a-z0-9]", "")
 acr_full <- \(a) map_chr(a, \(x) { if (is.na(x) || !nzchar(x)) return(NA_character_); j <- which(akey(acr$acronym) == akey(x) | akey(acr$authority) == akey(x)); if (length(j)) acr$authority[j[1]] else NA_character_ })
 
-wb <- wb_load(file.path(dir_int, "prefilled_before_stage5.xlsx"))
-datos <- wb_to_df(wb, sheet = "Datos", start_row = 4, col_names = FALSE, skip_empty_rows = FALSE)
-wb_rows <- tibble(row = seq_len(nrow(datos)) + 3L, name = datos$B, authority = datos$C, dept = datos$D, muni = datos$E, cat = datos$F, proc = datos$G) |> filter(!is.na(name))
+wb_rows <- workbook_before_4g() |>
+  transmute(row = as.integer(datos_row), name = `2`, authority = `3`, dept = `4`, muni = `5`, cat = `6`, proc = `7`) |> filter(!is.na(name))
 
-# ---- Source of a document: the saved copy with the most text ---------------------------------------------------------
+# ---- Source of a document: the official MADS attachment if there is one, else the saved copy with the most text ----------
+# (the copy logged as res_2157_2017_acmineria is really the draft of Res. 1987 de 2018)
 doc_src <- function(doc_id) {
-  r <- dl |> filter(str_starts(id, fixed(doc_id))) |> mutate(support = str_detect(id, regex("t[eé]cnico|estudio|anexo|informe|documento", ignore_case = TRUE))) |> arrange(support, desc(n)) |> slice_head(n = 1)
+  r <- dl |> filter(str_starts(id, fixed(doc_id))) |> mutate(support = str_detect(id, regex("t[eé]cnico|estudio|anexo|informe|documento", ignore_case = TRUE))) |> arrange(support, !str_detect(id, "_att1"), desc(n)) |> slice_head(n = 1)
   if (!nrow(r)) tibble(source_url = NA_character_, saved_file = NA_character_, access_date = NA_character_) else tibble(source_url = r$original_url, saved_file = r$saved_file, access_date = r$accessed)
 }
 
@@ -219,6 +221,7 @@ cols <- names(read_csv("data/manual/stage4f_candidates.csv", n_max = 0, show_col
 main <- bind_rows(rows_zone, row_pisba) |> arrange(desc(.prio), .order, candidate_id)
 out <- bind_rows(main, rows_tmp) |> mutate(across(c(runap_match_score, workbook_match_score), as.character)) |> select(all_of(cols))
 stopifnot("every candidate needs a source URL and an evidence passage" = !anyNA(out$source_url) && !anyNA(out$evidence_passage))
+out <- keep_review(out, "data/manual/stage4g_candidates.csv", "candidate_id")
 write_excel_csv(out, "data/manual/stage4g_candidates.csv", na = "")
 cat("\nCandidates:", nrow(out), "| zonas:", nrow(main), "(priority:", sum(main$.prio), ") | temporary reserves:", nrow(rows_tmp), "\n")
 print(table(out$status_guess)); print(table(out$evidence_tier))
@@ -241,6 +244,7 @@ fill_out <- fill |> transmute(workbook_row = row, workbook_area_name = name, aut
                               source_names_no_municipality, last_phase_stated = last_phase_stated, last_document = last_document, last_document_date = last_date,
                               note = "Texto del nombre/autoridad/ubicación tal como lo escribe la resolución; sin usar la geometría de la zona. Solo se llenarían celdas vacías.",
                               approve = NA_character_)
+fill_out <- keep_review(fill_out, "data/manual/stage4g_fill_candidates.csv", c("workbook_row", "polygon"))
 write_excel_csv(fill_out, "data/manual/stage4g_fill_candidates.csv", na = "")
 cat("\nWorkbook rows with a matched polygon and at least one blank cell (cols 4-7):", n_distinct(fill_out$workbook_row), "\n")
 cat("  rows where the source could fill at least one cell:", n_distinct(fill_out$workbook_row[fill$can_fill_any]), "\n")

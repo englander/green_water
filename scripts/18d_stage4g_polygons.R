@@ -105,10 +105,12 @@ ex_list <- function(text) {
 # Number repair for OCR texts: the polygons of an article list come in increasing order (1, 2, 3, ...), so a number that breaks
 # the sequence (an OCR slip such as 16 read as 18) is replaced by the one the sequence needs; the repair is recorded.
 repair_sequence <- function(d) {
-  num <- parse_number(d$number_raw); fixed <- rep(FALSE, length(num))
-  for (i in seq_along(num)[-1]) if (!is.na(num[i]) && !is.na(num[i - 1]) && num[i] <= num[i - 1]) {
-    # the previous number is the odd one when it jumps above the next one
-    if (i < length(num) && num[i - 1] >= num[i] && num[i] > num[max(i - 2, 1)]) { num[i - 1] <- num[i] - 1; fixed[i - 1] <- TRUE } else { num[i] <- num[i - 1] + 1; fixed[i] <- TRUE } }
+  num <- suppressWarnings(parse_number(d$number_raw)); fixed <- rep(FALSE, length(num))
+  # A number is repaired only when its two neighbours leave a single possible value. A drop in the numbers is otherwise
+  # kept: the extension acts have several lists (unchanged, expanded, reduced polygons), each starting again from a low number.
+  for (i in seq_along(num)[-c(1, length(num))]) {
+    if (isTRUE(num[i + 1] - num[i - 1] == 2) && !isTRUE(num[i] == num[i - 1] + 1)) { num[i] <- num[i - 1] + 1; fixed[i] <- TRUE }
+  }
   d |> mutate(number_raw = if_else(fixed, as.character(num), number_raw), note = if_else(fixed, "number repaired from the list sequence (OCR slip)", NA_character_))
 }
 

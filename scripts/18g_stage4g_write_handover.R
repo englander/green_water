@@ -101,6 +101,10 @@ overlap_munis <- function(number, layer) {
 }
 pct <- \(s) if_else(s < 0.001, "<0,1", str_replace(sprintf("%.1f", 100 * s), "\\.", ","))
 
+# Departments left out although the zone geometry reaches them above the threshold (user decision of 23/12/2026)
+DROP <- tribble(~workbook_row, ~name,       ~why,
+                "485",         "Risaralda", "la fuente solo nombra el municipio de Villamaría (Caldas)")
+
 # ---- Task A: existing rows ---------------------------------------------------------------------------------------
 ok <- fillc |> filter(yes(approve))
 prev <- if (file.exists(file.path(dir_int, "stage4g_fills.csv"))) read_chr(file.path(dir_int, "stage4g_fills.csv")) else
@@ -160,15 +164,22 @@ for (i in seq_len(nrow(ok))) {
       keep <- \(x) { s <- shares_by(x); s$name[s$share >= SHARE_MIN | s$share == max(s$share)] }
       stopifnot("the two MADS layers disagree" = setequal(keep(geo$reservas), keep(geo$otl)))
       s <- shares_by(geo$reservas) |> mutate(in_cell = share >= SHARE_MIN | share == max(share))
+      drop <- if (col == "4") filter(DROP, workbook_row == r$workbook_row) else filter(DROP, FALSE)
+      stopifnot("a department to drop is not one the geometry found" = all(drop$name %in% s$name[s$in_cell]))
+      s <- mutate(s, dropped = name %in% drop$name, in_cell = in_cell & !dropped)
       list_sh <- \(d) paste0(d$label, " ", pct(d$share), " %", collapse = "; ")
-      shares <- list_sh(filter(s, in_cell)); left <- if (any(!s$in_cell)) list_sh(filter(s, !in_cell)) else ""
+      shares <- list_sh(filter(s, in_cell))
+      left <- if (any(!s$in_cell & !s$dropped)) list_sh(filter(s, !in_cell, !dropped)) else ""
+      dropped <- if (nrow(drop)) paste0(list_sh(filter(s, dropped)), " (", paste(drop$why, collapse = "; "), ")") else ""
       note <- paste0("derivado de la geometría de la zona (comprobación interna). Parte de la zona en cada ",
                      if (col == "4") "departamento: " else "municipio: ", shares, ". Se incluyen los que cubren al menos ",
                      100 * SHARE_MIN, " % de la zona", if (nzchar(left)) paste0("; quedan fuera: ", left) else "",
+                     if (nzchar(dropped)) paste0(". Se deja fuera además ", dropped) else "",
                      ". Nombre y autoridad de la zona según ", LAYER$reservas$title, ". Capa municipal: OCHA COD-AB Colombia (fuente DANE).")
       add(r, col, paste(s$name[s$in_cell], collapse = "; "), paste0(LAYER$reservas$url, " | ", COD_PAGE), cod_accessed, note,
           "derivado de la geometría de la zona (comprobación interna)",
-          paste0("threshold ", 100 * SHARE_MIN, " % of zone area; included: ", shares, if (nzchar(left)) paste0("; excluded: ", left) else ""))
+          paste0("threshold ", 100 * SHARE_MIN, " % of zone area; included: ", shares, if (nzchar(left)) paste0("; excluded: ", left) else "",
+                 if (nzchar(dropped)) paste0("; left out by user decision of 23/12/2026: ", dropped) else ""))
     }
   }
 }
@@ -193,9 +204,18 @@ stopifnot(!anyDuplicated(new$candidate_id), !anyNA(new$authority))
 # A temporary reserve approved for several authorities gets one row per authority
 new <- new |> mutate(authority = str_split(authority, "\\s*/\\s*"), n_auth = lengths(authority)) |> unnest(authority) |>
   mutate(.by = candidate_id, row_id = if_else(n_auth > 1, paste0(candidate_id, "-", row_number()), candidate_id))
-# A corrected name on a temporary reserve names another area (a proposal inside it): the reserve's location does not apply
+# A corrected name on a temporary reserve names another area (a proposal inside it): the reserve's municipalities,
+# phase and passage do not apply to it. The department does, since the reserve that includes the proposal lies in it.
 new <- new |> mutate(other_area = str_starts(candidate_id, "ZPD-TEMP") & !is.na(corrected_name),
-                     across(c(departments, municipalities), \(x) if_else(other_area, NA_character_, x)))
+                     municipalities = if_else(other_area, NA_character_, municipalities))
+
+# What the act says about each proposal named inside a temporary reserve
+OTHER_AREA <- tribble(
+  ~candidate_id, ~act, ~phase, ~passage,
+  "ZPD-TEMP-0221-2025", "Resolución 221 de 2025",
+  "not stated, and no date is given for it. The act calls it a proposal of an \"Área de Reserva Forestal\" of the CDMB, among areas identified for protection through rutas de declaratoria",
+  "«10.319,69 hectáreas de áreas complementarias para la conservación, que involucran áreas que han sido identificadas para su protección a través de rutas de declaratoria de áreas protegidas, como es el caso de la propuesta de Área de Reserva Forestal propuesta por la CDMB (Bosques de Matanza - Suratá)»")
+stopifnot("a proposal inside a temporary reserve has no description" = all(new$candidate_id[new$other_area] %in% OTHER_AREA$candidate_id))
 
 clean_ocr <- \(x) str_replace_all(x, c("Autónoma Es\\s+Regional" = "Autónoma Regional", "de j\\s+Santander" = "de Santander",
                                        "de ta\\s+Corporación" = "de la Corporación", " - ! CORPONOR" = " - CORPONOR", "E Salazar" = "Salazar"))
@@ -214,6 +234,12 @@ new_cells <- map(seq_len(nrow(new)), \(i) {
     if (is.na(r$corrected_name)) "name as written in the source" else "name corrected after review", "). ",
     if (nrow(p)) paste0("Listed in: ", paste(unique(paste0(p$document, " [", p$document_date, "]")), collapse = "; "), ". ") else "",
     "Phase stated: ", if (nrow(ph)) ph$phase else paste0(r$phase_stated, " (", r$phase_stated_date, ")"), ". ", ev)
+  if (r$other_area) {
+    o <- filter(OTHER_AREA, candidate_id == r$candidate_id)
+    ev <- paste0("Source of name, authority and department: ", o$act, " (MADS). Passage: ", o$passage)
+    name_note <- paste0("Candidate area named in ", o$act, " (MADS, a temporary reserve of renewable natural resources; Stage 4G). ",
+                        "The row is this proposal, not the temporary reserve. Phase stated: ", o$phase, ". ", ev)
+  }
   deps <- clean_deps(r$departments)
   munis_value <- clean_munis(r$municipalities, deps)
   reworded <- !is.na(munis_value) && !identical(munis_value, paste(split_names(r$municipalities), collapse = "; "))
@@ -223,7 +249,9 @@ new_cells <- map(seq_len(nrow(new)), \(i) {
                    PROCESOS[match(str_to_lower(coalesce(r$process_type, "")), str_to_lower(PROCESOS))]),
          source = src, accessed = r$access_date) |>
     mutate(note = case_when(col == "2" ~ name_note,
+                            col == "3" & r$other_area ~ paste0("Authority that the source says proposed the area. ", ev),
                             col == "3" ~ paste0("Authority under whose jurisdiction the source lists the area. ", ev),
+                            col == "4" & r$other_area ~ paste0("Stated in the source for the temporary reserve that includes the proposal. ", ev),
                             col == "5" & reworded ~ paste0("Stated in the source, written with the official DANE spelling (source: \"", r$municipalities, "\"). ", ev),
                             TRUE ~ paste0("Stated in the source. ", ev))) |>
     filter(!is.na(value))

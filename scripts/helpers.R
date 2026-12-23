@@ -65,6 +65,20 @@ slugify <- function(x, max_chars = 50) {
     str_remove("_$")
 }
 
+# Cols 2-7 of the workbook as it was BEFORE Stage 4G, one line per sheet row. 18e and 18f compare the zones with these
+# only: matching a zone against a row or cell that Stage 4G itself added would hide it from the review.
+workbook_before_4g <- function() {
+  read <- \(f) read_csv(f, col_types = cols(.default = col_character()))
+  cells <- read(file.path(dir_int, "stage1_fills.csv"))
+  own <- file.path(dir_int, "stage4g_fills.csv")
+  if (file.exists(own)) cells <- anti_join(cells, read(own), by = c("row_id", "col"))
+  cells |>
+    filter(!str_detect(row_id, "^(ZPD|URB)-"), col %in% as.character(2:7)) |>
+    select(datos_row, col, value) |>
+    pivot_wider(names_from = col, values_from = value) |>
+    arrange(as.integer(datos_row))
+}
+
 # Issues log: ambiguous or missing source values we left blank (one master CSV).
 # Re-running a stage replaces that stage's rows, so the log never duplicates.
 issues_path <- file.path(dir_int, "issues_log.csv")

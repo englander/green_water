@@ -198,6 +198,13 @@ Urban authorities (decision 23/12/2026): do not send requests to the urban autho
 - Stage 5: the PNN file and cover text use the PNN example (Selvas Transicionales de Cumaribo, wording given by the user).
 - Run order: 18 -> 18g -> 18h -> 02 -> 02b -> 19 -> 21 -> 20 pre -> 22 -> 20 post -> 23 -> 24. Result: master 513 rows, 5,545 filled cells; 35 request files; 23 passes. Temporary reserves approved later: rerun from 18g.
 
+### Stage 4G: follow-up decisions of 23/12/2026
+- Temporary reserves: only Res. 221 de 2025 gives a row, "Bosques de Matanza - Suratá" (the CDMB proposal named in the act, not the reserve; department Santander, municipalities, category and phase blank). The other four were not approved.
+- Área Corozal (row 485): Risaralda dropped from col 4 (user decision). Note: the 2022 concepto row "Cuchilla de Corozal" (HUM-07) says that DRMI also covers part of Santa Rosa de Cabal (Risaralda).
+- Cuenca Media del Río Lili copied to the CVC file (URB-CVC-01). No PNN row for a Pisba expansion; the Sisavita ampliación gets no row (priority is new areas never declared).
+- Polygon numbers: 18d's number repair treated the two article lists of Res. 2157 de 2017 and 1987 de 2018 as one and renumbered 22 valid entries; fixed. 18f cited the draft logged as res_2157_2017_acmineria for three candidates; it now uses the official attachment. 18e and 18f compare against the workbook as it was before Stage 4G (workbook_before_4g in helpers.R), and 18f keeps the review columns when it rebuilds.
+- Result: master 515 rows, 5,554 filled cells; 35 request files; 23 passes.
+
 ## Stage 5: Finalize
 - Shade every pre-filled cell light green (keep the yellow shading on the empty priority 
   columns), and add one line to the "Instrucciones" sheet: green cells were pre-filled 

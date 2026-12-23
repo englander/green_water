@@ -55,10 +55,8 @@ runap_sf <- st_read(file.path(dir_raw, "runap", "runap.shp"), quiet = TRUE) |>
   transmute(id = as.character(ap_id), label = ap_nombre, authority = organizaci, name_norm = norm_name(ap_nombre),
             detail = paste(ap_categor, condicion, sep = " / "), condicion)
 runap <- runap_sf |> st_drop_geometry() |> as_tibble()
-wb <- wb_load(file.path(dir_int, "prefilled_before_stage5.xlsx"))
-datos <- wb_to_df(wb, sheet = "Datos", start_row = 4, col_names = FALSE, skip_empty_rows = FALSE)
-wb_rows <- tibble(id = as.character(seq_len(nrow(datos)) + 3L), label = datos$B, authority = datos$C,
-                  departments = datos$D, municipalities = datos$E, category = datos$F, process_type = datos$G) |>
+wb_rows <- workbook_before_4g() |>
+  transmute(id = datos_row, label = `2`, authority = `3`, departments = `4`, municipalities = `5`, category = `6`, process_type = `7`) |>
   filter(!is.na(label)) |> mutate(name_norm = norm_name(label), detail = "fila del libro")
 cat("RUNAP areas:", nrow(runap), "| workbook rows:", nrow(wb_rows), "\n")
 
